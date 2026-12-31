@@ -4,7 +4,7 @@ Esta guía es para quien quiere **compilar y contribuir al propio App Inspector*
 
 ## Estructura del repo
 
-Código en [GitHub](https://github.com/lordmacu/app-inspector). El mapa de módulos sale del [README](https://github.com/lordmacu/app-inspector/blob/main/README.md):
+Código en [GitHub](https://github.com/lordmacu/frodo-the-app-inspector). El mapa de módulos sale del [README](https://github.com/lordmacu/frodo-the-app-inspector/blob/main/README.md):
 
 | Ruta | Qué es |
 |---|---|
@@ -38,7 +38,7 @@ Para desplegar en un teléfono físico sigue el [runbook de despliegue](telefono
 | Agente nativo | pruebas propias en `agent/test/` (un `*_test.cpp` por módulo, con `test_main.cpp`) |
 | De punta a punta | `tools/e2e-*.ps1`, sobre la app de prueba y un dispositivo o emulador |
 
-Estas mismas líneas están en el [`CLAUDE.md`](https://github.com/lordmacu/app-inspector/blob/main/CLAUDE.md) del repo, que es la guía para agentes.
+Estas mismas líneas están en el [`CLAUDE.md`](https://github.com/lordmacu/frodo-the-app-inspector/blob/main/CLAUDE.md) del repo, que es la guía para agentes.
 
 ## La app de prueba (fixture)
 
@@ -48,7 +48,7 @@ Estas mismas líneas están en el [`CLAUDE.md`](https://github.com/lordmacu/app-
 adb shell am start -f 0x20000000 -n com.lordmacu.fixture/.MainActivity --es scenario intervene --ei seconds 10
 ```
 
-El despachador está en [`MainActivity.kt`](https://github.com/lordmacu/app-inspector/blob/main/fixture/src/main/java/com/lordmacu/fixture/MainActivity.kt) (`maybeRunScenario`). Escenarios que reconoce:
+El despachador está en [`MainActivity.kt`](https://github.com/lordmacu/frodo-the-app-inspector/blob/main/fixture/src/main/java/com/lordmacu/fixture/MainActivity.kt) (`maybeRunScenario`). Escenarios que reconoce:
 
 | `scenario` | Qué ejercita |
 |---|---|
@@ -86,4 +86,4 @@ Corre `npm test` tras añadir una herramienta, un comando o una receta.
 - [Cómo funciona por dentro](como-funciona.md)
 - [Referencia del MCP](../mcp/index.md)
 - [Recetas](../recetas/index.md)
-- [Repositorio en GitHub](https://github.com/lordmacu/app-inspector)
+- [Repositorio en GitHub](https://github.com/lordmacu/frodo-the-app-inspector)

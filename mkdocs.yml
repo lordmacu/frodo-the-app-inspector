@@ -2,9 +2,9 @@ site_name: App Inspector
 site_description: >-
   Inspección dinámica de apps Android con root — métodos, red, pantalla, heap y
   memoria nativa — manejada desde Claude por un servidor MCP.
-site_url: https://lordmacu.github.io/app-inspector/
-repo_url: https://github.com/lordmacu/app-inspector
-repo_name: lordmacu/app-inspector
+site_url: https://lordmacu.github.io/frodo-the-app-inspector/
+repo_url: https://github.com/lordmacu/frodo-the-app-inspector
+repo_name: lordmacu/frodo-the-app-inspector
 docs_dir: website
 copyright: App Inspector
 

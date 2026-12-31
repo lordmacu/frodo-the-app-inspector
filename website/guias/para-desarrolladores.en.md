@@ -4,7 +4,7 @@ This guide is for anyone who wants to **build and contribute to App Inspector it
 
 ## Repo structure
 
-Code on [GitHub](https://github.com/lordmacu/app-inspector). The module map comes from the [README](https://github.com/lordmacu/app-inspector/blob/main/README.md):
+Code on [GitHub](https://github.com/lordmacu/frodo-the-app-inspector). The module map comes from the [README](https://github.com/lordmacu/frodo-the-app-inspector/blob/main/README.md):
 
 | Path | What it is |
 |---|---|
@@ -38,7 +38,7 @@ To deploy to a physical phone, follow the [deployment runbook](telefono-fisico.m
 | Native agent | its own tests in `agent/test/` (one `*_test.cpp` per module, with `test_main.cpp`) |
 | End to end | `tools/e2e-*.ps1`, on the test app and a device or emulator |
 
-These same lines are in the repo's [`CLAUDE.md`](https://github.com/lordmacu/app-inspector/blob/main/CLAUDE.md), which is the guide for agents.
+These same lines are in the repo's [`CLAUDE.md`](https://github.com/lordmacu/frodo-the-app-inspector/blob/main/CLAUDE.md), which is the guide for agents.
 
 ## The test app (fixture)
 
@@ -48,7 +48,7 @@ These same lines are in the repo's [`CLAUDE.md`](https://github.com/lordmacu/app
 adb shell am start -f 0x20000000 -n com.lordmacu.fixture/.MainActivity --es scenario intervene --ei seconds 10
 ```
 
-The dispatcher is in [`MainActivity.kt`](https://github.com/lordmacu/app-inspector/blob/main/fixture/src/main/java/com/lordmacu/fixture/MainActivity.kt) (`maybeRunScenario`). Scenarios it recognizes:
+The dispatcher is in [`MainActivity.kt`](https://github.com/lordmacu/frodo-the-app-inspector/blob/main/fixture/src/main/java/com/lordmacu/fixture/MainActivity.kt) (`maybeRunScenario`). Scenarios it recognizes:
 
 | `scenario` | What it exercises |
 |---|---|
@@ -86,4 +86,4 @@ Run `npm test` after adding a tool, a command or a recipe.
 - [How it works inside](como-funciona.md)
 - [MCP reference](../mcp/index.md)
 - [Recipes](../recetas/index.md)
-- [GitHub repository](https://github.com/lordmacu/app-inspector)
+- [GitHub repository](https://github.com/lordmacu/frodo-the-app-inspector)

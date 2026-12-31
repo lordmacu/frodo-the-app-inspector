@@ -27,4 +27,4 @@ You drive it from **Claude** through an **MCP** server (`app-inspector`), or fro
 4. [**Explore the CLI reference**](cli/index.md): the `ctl` and Node CLI commands, with their options and examples.
 
 !!! note "Scope of this guide"
-    The [complete MCP reference](mcp/index.md) is available: the 53 tools, with permissions, parameters and examples, and the [CLI reference](cli/index.md) covers `ctl` and `inspector`. The advanced guides (native TLS capture, native hooks, memory, intervening…) are still in the [repository](https://github.com/lordmacu/app-inspector/tree/main/docs) (in Spanish).
+    The [complete MCP reference](mcp/index.md) is available: the 53 tools, with permissions, parameters and examples, and the [CLI reference](cli/index.md) covers `ctl` and `inspector`. The advanced guides (native TLS capture, native hooks, memory, intervening…) are still in the [repository](https://github.com/lordmacu/frodo-the-app-inspector/tree/main/docs) (in Spanish).

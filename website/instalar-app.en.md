@@ -8,9 +8,9 @@ First get the APK — **download the release one** (no build needed) or **build 
 
 === "Option A — Download the release (recommended)"
 
-    Download the prebuilt, signed APK from the repository's **[Releases](https://github.com/lordmacu/app-inspector/releases/latest)**:
+    Download the prebuilt, signed APK from the repository's **[Releases](https://github.com/lordmacu/frodo-the-app-inspector/releases/latest)**:
 
-    - Direct: **[app-release.apk](https://github.com/lordmacu/app-inspector/releases/latest/download/app-release.apk)**
+    - Direct: **[app-release.apk](https://github.com/lordmacu/frodo-the-app-inspector/releases/latest/download/app-release.apk)**
 
     You don't need the Android SDK or Gradle.
 

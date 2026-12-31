@@ -1,13 +1,13 @@
 # App Inspector — documentación completa (para agentes)
 
 > Inspección dinámica de apps Android en un dispositivo con root (aunque sean release y ofuscadas): mira métodos y datos en ejecución, red, pantalla, heap y memoria nativa; y, con permiso, llama métodos y cambia valores o respuestas de red. No modifica ni re-firma el APK.
-> Sitio: https://lordmacu.github.io/app-inspector/ · Este archivo concatena TODA la documentación para que un agente la ingiera de una. Generado por tools/gen-llms.mjs — no editar a mano.
+> Sitio: https://lordmacu.github.io/frodo-the-app-inspector/ · Este archivo concatena TODA la documentación para que un agente la ingiera de una. Generado por tools/gen-llms.mjs — no editar a mano.
 
 
 
 ======================================================================
 # App Inspector
-# fuente: https://lordmacu.github.io/app-inspector/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/
 ======================================================================
 
 # App Inspector
@@ -39,13 +39,13 @@ Se maneja desde **Claude** a través de un servidor **MCP** (`app-inspector`), o
 4. [**Explorar la referencia del CLI**](cli/index.md): los comandos de `ctl` y del CLI de Node, con sus opciones y ejemplos.
 
 !!! note "Alcance de esta guía"
-    Ya está la [referencia completa del MCP](mcp/index.md): las 53 herramientas, con permisos, parámetros y ejemplos, y la [referencia del CLI](cli/index.md) cubre `ctl` y `inspector`. Las guías avanzadas (captura de TLS nativo, hooks nativos, memoria, intervenir…) siguen en el [repositorio](https://github.com/lordmacu/app-inspector/tree/main/docs).
+    Ya está la [referencia completa del MCP](mcp/index.md): las 53 herramientas, con permisos, parámetros y ejemplos, y la [referencia del CLI](cli/index.md) cubre `ctl` y `inspector`. Las guías avanzadas (captura de TLS nativo, hooks nativos, memoria, intervenir…) siguen en el [repositorio](https://github.com/lordmacu/frodo-the-app-inspector/tree/main/docs).
 
 
 
 ======================================================================
 # Instalar la app (APK)
-# fuente: https://lordmacu.github.io/app-inspector/instalar-app/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/instalar-app/
 ======================================================================
 
 # Instalar la app (APK)
@@ -58,9 +58,9 @@ Primero obtén el APK — **descarga el de release** (sin compilar) o **compila 
 
 === "Opción A — Descargar el release (recomendada)"
 
-    Descarga el APK ya compilado y firmado desde las **[Releases](https://github.com/lordmacu/app-inspector/releases/latest)** del repositorio:
+    Descarga el APK ya compilado y firmado desde las **[Releases](https://github.com/lordmacu/frodo-the-app-inspector/releases/latest)** del repositorio:
 
-    - Directo: **[app-release.apk](https://github.com/lordmacu/app-inspector/releases/latest/download/app-release.apk)**
+    - Directo: **[app-release.apk](https://github.com/lordmacu/frodo-the-app-inspector/releases/latest/download/app-release.apk)**
 
     No necesitas Android SDK ni Gradle.
 
@@ -112,7 +112,7 @@ Listo. Ya puedes lanzarla con el inspector desde Claude ([instalar el MCP](insta
 
 ======================================================================
 # Instalar el MCP
-# fuente: https://lordmacu.github.io/app-inspector/instalar-mcp/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/instalar-mcp/
 ======================================================================
 
 # Instalar el MCP
@@ -201,7 +201,7 @@ Referencia completa de las herramientas: [`mcp/index.md`](mcp/index.md) · CLI d
 
 ======================================================================
 # Qué es App Inspector
-# fuente: https://lordmacu.github.io/app-inspector/que-es/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/que-es/
 ======================================================================
 
 # Qué es App Inspector
@@ -294,7 +294,7 @@ Siguiente paso: [instalar la app](instalar-app.md), [instalar el MCP](instalar-m
 
 ======================================================================
 # Entrar a una app con anti-tamper sin colgarla (late-attach)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/anti-tamper-late/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/anti-tamper-late/
 ======================================================================
 
 # Entrar a una app con anti-tamper sin colgarla (late-attach)
@@ -467,7 +467,7 @@ Nota: el pid del Paso 2 (inspector_apps) y el pid devuelto por inspector_launch 
 
 ======================================================================
 # Pausar en un método: breakpoints y variables locales
-# fuente: https://lordmacu.github.io/app-inspector/recetas/breakpoints/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/breakpoints/
 ======================================================================
 
 # Pausar en un método: breakpoints y variables locales
@@ -766,7 +766,7 @@ inspector tool permission '{"pkg":"com.lordmacu.fixture","permission":"intervene
 
 ======================================================================
 # Buscar una clave o una palabra en memoria
-# fuente: https://lordmacu.github.io/app-inspector/recetas/buscar-en-memoria/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/buscar-en-memoria/
 ======================================================================
 
 # Buscar una clave o una palabra en memoria
@@ -1054,7 +1054,7 @@ inspector tool inspector_stop '{"pkg":"com.lordmacu.fixture"}'
 
 ======================================================================
 # Capturar TLS nativo (Cronet/BoringSSL del sistema)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/captura-tls-nativo/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/captura-tls-nativo/
 ======================================================================
 
 # Capturar TLS nativo (Cronet/BoringSSL del sistema)
@@ -1289,7 +1289,7 @@ inspector tool inspector_events '{"pkg":"com.lordmacu.fixture","category":"net",
 
 ======================================================================
 # Capturar y leer el tráfico de red de una app
-# fuente: https://lordmacu.github.io/app-inspector/recetas/capturar-red/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/capturar-red/
 ======================================================================
 
 # Capturar y leer el tráfico de red de una app
@@ -1565,7 +1565,7 @@ inspector tool inspector_pcap '{"pkg":"com.lordmacu.fixture","port":9443,"host":
 
 ======================================================================
 # Leer this, argumentos, retorno y pila de un método (capturas)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/capturas-de-metodo/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/capturas-de-metodo/
 ======================================================================
 
 # Leer this, argumentos, retorno y pila de un método (capturas)
@@ -1801,7 +1801,7 @@ inspector tool inspector_permission '{"pkg":"com.lordmacu.fixture","permission":
 
 ======================================================================
 # Encontrar una clase ofuscada por su forma
-# fuente: https://lordmacu.github.io/app-inspector/recetas/clase-ofuscada/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/clase-ofuscada/
 ======================================================================
 
 # Encontrar una clase ofuscada por su forma
@@ -2099,7 +2099,7 @@ inspector tool mapping '{"pkg":"com.lordmacu.fixture","path":"fixture/build/outp
 
 ======================================================================
 # Congelar un proceso en el primer hit (freeze-on-hit)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/congelar-proceso/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/congelar-proceso/
 ======================================================================
 
 # Congelar un proceso en el primer hit (freeze-on-hit)
@@ -2326,7 +2326,7 @@ Nota: el escenario termina a los ~5 s; si el proceso queda congelado, ANR posibl
 
 ======================================================================
 # Localizar criptografía en memoria nativa
-# fuente: https://lordmacu.github.io/app-inspector/recetas/cripto-en-memoria/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/cripto-en-memoria/
 ======================================================================
 
 # Localizar criptografía en memoria nativa
@@ -2603,7 +2603,7 @@ Nota: el escenario termina a los ~5 s; si el pid cambia al relanzar (no debería
 
 ======================================================================
 # De un .dex a smali/Java legible (inspector_decompile)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/decompilar-dex/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/decompilar-dex/
 ======================================================================
 
 # De un .dex a smali/Java legible (inspector_decompile)
@@ -2679,7 +2679,7 @@ inspector tool inspector_decompile '{"dex":"fixture/src/main/assets/payload.dex"
 
 ======================================================================
 # Sacar el dex descifrado de memoria (apps empacadas)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/dex-de-memoria/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/dex-de-memoria/
 ======================================================================
 
 # Sacar el dex descifrado de memoria (apps empacadas)
@@ -2909,7 +2909,7 @@ inspector tool inspector_modules '{"pkg":"com.lordmacu.fixture","procs":true}'
 
 ======================================================================
 # Cambiar un retorno y falsear una respuesta de red
-# fuente: https://lordmacu.github.io/app-inspector/recetas/falsear-respuesta/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/falsear-respuesta/
 ======================================================================
 
 # Cambiar un retorno y falsear una respuesta de red
@@ -3187,7 +3187,7 @@ inspector tool permission '{"pkg":"com.lordmacu.fixture","permission":"intervene
 
 ======================================================================
 # Recetas
-# fuente: https://lordmacu.github.io/app-inspector/recetas/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/
 ======================================================================
 
 # Recetas
@@ -3229,7 +3229,7 @@ App Inspector es una herramienta de **análisis dinámico y depuración**. Estas
 
 ======================================================================
 # Seguir las migas de pan: del toque a la petición
-# fuente: https://lordmacu.github.io/app-inspector/recetas/migas-de-pan/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/migas-de-pan/
 ======================================================================
 
 # Seguir las migas de pan: del toque a la petición
@@ -3569,7 +3569,7 @@ inspector tool inspector_stop '{"pkg":"com.lordmacu.fixture"}'
 
 ======================================================================
 # Usar la app como oráculo de firma (heap + call)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/oraculo-de-firma/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/oraculo-de-firma/
 ======================================================================
 
 # Usar la app como oráculo de firma (heap + call)
@@ -3766,7 +3766,7 @@ inspector tool pin '{"pkg":"com.lordmacu.fixture","action":"unpin","ref":"all"}'
 
 ======================================================================
 # Ver qué hace una app nada más arrancar
-# fuente: https://lordmacu.github.io/app-inspector/recetas/primer-vistazo/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/primer-vistazo/
 ======================================================================
 
 # Ver qué hace una app nada más arrancar
@@ -4044,7 +4044,7 @@ inspector tool trace '{"pkg":"com.lordmacu.fixture","method":"Reloj.tic","limit"
 
 ======================================================================
 # ¿Quién lee este valor? Watchpoints de hardware
-# fuente: https://lordmacu.github.io/app-inspector/recetas/quien-lee-un-valor/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/quien-lee-un-valor/
 ======================================================================
 
 # ¿Quién lee este valor? Watchpoints de hardware
@@ -4248,7 +4248,7 @@ inspector tool inspector_native_hwbp_stop '{"pkg":"com.lordmacu.fixture","token"
 
 ======================================================================
 # Averiguar de dónde salió un valor que ves en pantalla
-# fuente: https://lordmacu.github.io/app-inspector/recetas/rastrear-un-valor/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/rastrear-un-valor/
 ======================================================================
 
 # Averiguar de dónde salió un valor que ves en pantalla
@@ -4520,7 +4520,7 @@ inspector tool inspector_find_value '{"pkg":"com.lordmacu.fixture","text":"fx-re
 
 ======================================================================
 # Recuperar una clave HMAC y reconstruir una firma
-# fuente: https://lordmacu.github.io/app-inspector/recetas/recuperar-clave-hmac/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/recuperar-clave-hmac/
 ======================================================================
 
 # Recuperar una clave HMAC y reconstruir una firma
@@ -4942,7 +4942,7 @@ inspector tool native_hook '{"pkg":"com.lordmacu.fixture","action":"clear","id":
 
 ======================================================================
 # Cuando la red va por Go (gomobile)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/red-por-go/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/red-por-go/
 ======================================================================
 
 # Cuando la red va por Go (gomobile)
@@ -5089,7 +5089,7 @@ Honestamente: no hay un «capturar TLS de Go» de un botón como el de BoringSSL
 
 ======================================================================
 # Enganchar sin tocar el `.text`: hardware en vez de inline
-# fuente: https://lordmacu.github.io/app-inspector/recetas/sin-tocar-text/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/sin-tocar-text/
 ======================================================================
 
 # Enganchar sin tocar el `.text`: hardware en vez de inline
@@ -5314,7 +5314,7 @@ Nota: el escenario dura ~5 s (50 llamadas a 100 ms); si no alcanzas a leer event
 
 ======================================================================
 # Trazar el motor que corre en un proceso hijo (`:catalog`, `:streaming`…)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/traza-proceso-hijo/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/traza-proceso-hijo/
 ======================================================================
 
 # Trazar el motor que corre en un proceso hijo (`:catalog`, `:streaming`…)
@@ -5436,7 +5436,7 @@ Nota: el fixture no tiene proceso hijo; esta receta no se reproduce con com.lord
 
 ======================================================================
 # Vigilar un campo en vivo y ver quién lo cambia
-# fuente: https://lordmacu.github.io/app-inspector/recetas/vigilar-un-valor/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/vigilar-un-valor/
 ======================================================================
 
 # Vigilar un campo en vivo y ver quién lo cambia
@@ -5760,7 +5760,7 @@ inspector tool inspector_state '{"pkg":"com.lordmacu.fixture","action":"unwatch"
 
 ======================================================================
 # Volcar UNA clase viva (estructura y bytecode)
-# fuente: https://lordmacu.github.io/app-inspector/recetas/volcar-clase/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/recetas/volcar-clase/
 ======================================================================
 
 # Volcar UNA clase viva (estructura y bytecode)
@@ -5867,7 +5867,7 @@ inspector tool inspector_class_dump '{"pkg":"com.lordmacu.fixture","class":"com.
 
 ======================================================================
 # Almacenamiento de la app: SharedPreferences, archivos y SQLite
-# fuente: https://lordmacu.github.io/app-inspector/mcp/almacenamiento/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/almacenamiento/
 ======================================================================
 
 # Almacenamiento de la app: SharedPreferences, archivos y SQLite
@@ -6013,7 +6013,7 @@ Devuelve `{columns, rows, rowCount, truncated}`. Los BLOB salen como `{blob: lon
 
 ======================================================================
 # Capturas: copiar this, argumentos y retorno de un método
-# fuente: https://lordmacu.github.io/app-inspector/mcp/capturas/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/capturas/
 ======================================================================
 
 # Capturas: copiar this, argumentos y retorno de un método
@@ -6243,7 +6243,7 @@ Mira `matches`: si una hipótesis acierta en todas las llamadas, esa es la fórm
 
 ======================================================================
 # Heap Java: instancias, objetos, clases y volcado de dex
-# fuente: https://lordmacu.github.io/app-inspector/mcp/heap-java/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/heap-java/
 ======================================================================
 
 # Heap Java: instancias, objetos, clases y volcado de dex
@@ -6761,7 +6761,7 @@ Para qué sirve: ver el heap en conjunto en vez de objeto a objeto: qué clases 
 
 ======================================================================
 # Ganchos nativos: native_hook y rastreo de valores
-# fuente: https://lordmacu.github.io/app-inspector/mcp/hooks-nativos/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/hooks-nativos/
 ======================================================================
 
 # Ganchos nativos: native_hook y rastreo de valores
@@ -6987,7 +6987,7 @@ Devuelve `{address, token, matches}`. Después consulta los accesos con `inspect
 
 ======================================================================
 # Breakpoints de hardware sin agente (hwbp)
-# fuente: https://lordmacu.github.io/app-inspector/mcp/hwbp/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/hwbp/
 ======================================================================
 
 # Breakpoints de hardware sin agente (hwbp)
@@ -7246,7 +7246,7 @@ Devuelve `{resumed:true}`.
 
 ======================================================================
 # Referencia del MCP
-# fuente: https://lordmacu.github.io/app-inspector/mcp/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/
 ======================================================================
 
 # Referencia del MCP
@@ -7387,7 +7387,7 @@ Cuando una herramienta falla, responde con `isError: true` y un mensaje. Casos t
 
 ======================================================================
 # Llamar métodos e intervenir: call, breakpoints y reglas
-# fuente: https://lordmacu.github.io/app-inspector/mcp/llamar-e-intervenir/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/llamar-e-intervenir/
 ======================================================================
 
 # Llamar métodos e intervenir: call, breakpoints y reglas
@@ -7769,7 +7769,7 @@ Ejemplos: `arg0 == 21`, `arg1 != null`, `arg0 == "user@example.com"`, `this.toke
 
 ======================================================================
 # Memoria nativa: módulos, lectura, búsqueda, cripto y volcados
-# fuente: https://lordmacu.github.io/app-inspector/mcp/memoria-nativa/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/memoria-nativa/
 ======================================================================
 
 # Memoria nativa: módulos, lectura, búsqueda, cripto y volcados
@@ -8036,7 +8036,7 @@ Toma `address` y `length` de `base` y `size` en `inspector_modules`. Devuelve `{
 
 ======================================================================
 # Pantalla e interacción: vistas, capturas, toques y texto
-# fuente: https://lordmacu.github.io/app-inspector/mcp/pantalla/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/pantalla/
 ======================================================================
 
 # Pantalla e interacción: vistas, capturas, toques y texto
@@ -8314,7 +8314,7 @@ Indica `text` y/o `key`.
 
 ======================================================================
 # Primeros pasos: dispositivo, apps, sesión y permisos
-# fuente: https://lordmacu.github.io/app-inspector/mcp/primeros-pasos/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/primeros-pasos/
 ======================================================================
 
 # Primeros pasos: dispositivo, apps, sesión y permisos
@@ -8545,8 +8545,10 @@ Para qué sirve: cierra y vuelve a abrir la app para que arranque bajo el agente
 | `waitSeconds` | integer 1–120 | no | 30 (máx. 120) | Plazo de `wait` en segundos. Si no queda grabando a tiempo, da error. | `"waitSeconds": 60` |
 | `main` | boolean | no | `false` | Incluye el hilo principal (UI) en la traza; por defecto no, para no saturar la app. | `"main": true` |
 | `nativeTls` | boolean | no | `false` | Captura TLS nativo/BoringSSL (Cronet) de la app; por defecto no, usa inline-hook. | `"nativeTls": true` |
+| `webviewDbg` | boolean | no | `false` | Activa la depuración del WebView (`setWebContentsDebuggingEnabled`) desde el arranque, sin "Permitir llamar"; luego [inspector_webview](llamar-e-intervenir.md) `targets`/`eval`/`network`. | `"webviewDbg": true` |
+| `memcap` | string (nombre de `.so`, `[A-Za-z0-9_.+-]`, 1–128) | no | — | Captura el claro HTTP de un cliente nativo que cifra en su propia lib (BoringSSL estático sin símbolos, donde `nativeTls` no llega): engancha `memcpy`/`memmove` por GOT de ese módulo y emite eventos de categoría `memcap`. | `"memcap": "libranger-jni.so"` |
 | `late` | boolean | no | `false` (automático si se detecta un packer) | Se adjunta a la app ya abierta y asentada, sin relanzarla. | `"late": true` |
-| `procs` | string | no | — | Además del principal, adjunta la traza a estos procesos hijo de la app (nombre completo, separados por coma, hasta 8). El daemon los vigila y les inyecta el agente cuando spawnean (incluso al dar Play). No lo atiende `late`. | `"procs": "com.example.app:catalog"` |
+| `procs` | string | no | — | Además del principal, adjunta la traza a estos procesos hijo de la app (nombre completo, separados por coma, hasta 8). El daemon les inyecta el agente cuando spawnean (incluso al dar Play, hasta 180 s) y cada hijo se graba como otra sesión de la app, con el proceso en su nombre. No lo atiende `late` ni una app con packer autodetectado (la sesión lo avisa). | `"procs": "com.example.app:catalog"` |
 | `captures` | array de 1–16 objetos | no | — | Arma estas capturas antes de relanzar, para capturar el arranque. Cada objeto: `method` (string 3–200, obligatorio), `sig` (string 1–128), `depth` (entero 1–8), `this` (boolean), `args` (boolean), `ret` (boolean), `rate` (entero 1–1000). Mismos campos que `inspector_capture set`. | `"captures": [{"method": "com.example.app.net.ApiClient.sign", "depth": 2}]` |
 | `preset` | `crypto` | no | — | Arma de un tiro toda la cripto Java (`Cipher`/`Mac`/`MessageDigest`/`Signature`: init + update + doFinal/digest/sign/verify, `depth` 2). | `"preset": "crypto"` |
 | `resetCaptures` | boolean | no | `false` | Con `captures`: vacía antes todas las capturas guardadas (también las de predicado). Solo capturas armadas: nunca borra datos de la app. | `"resetCaptures": true` |
@@ -8556,8 +8558,10 @@ Para qué sirve: cierra y vuelve a abrir la app para que arranque bajo el agente
 - **`trace`**: sin él la app se relanza pero sin traza de métodos. Para casi todo análisis usa `trace:true`.
 - **`main`**: añade el hilo principal (UI) a la traza. Da más cobertura de la interfaz pero más ruido.
 - **`nativeTls`**: sin esto [inspector_network](red.md) no ve el tráfico TLS que va por una librería nativa (Cronet/BoringSSL). Actívalo en apps que usen su propio cliente nativo.
+- **`memcap`**: cuando el cliente HTTP nativo trae BoringSSL estático en su propia `.so` (sin `SSL_read`/`SSL_write` exportados), `nativeTls` no ve nada. Pasa el nombre del módulo (`"libranger-jni.so"`) y el agente engancha su `memcpy`/`memmove` por GOT: los buffers que parecen HTTP salen como eventos `memcap` (léelos con [inspector_events](traza-y-estado.md) `category:"memcap"`, [inspector_find_value](traza-y-estado.md) o `inspector_export_postman`). Detalle: `inspector_help memcap`.
+- **`webviewDbg`**: enciende la depuración del WebView desde el arranque, sin "Permitir llamar" (la alternativa en caliente es `inspector_webview action:"enable"`, que sí lo exige). Sirve para ver las páginas del primer arranque.
 - **`late`**: para apps con anti-tamper o packer (tipo SecNeo/DexHelper) que se caen en el splash si el agente entra al arrancar. Abre la app, déjala quieta (por ejemplo en el login) y llama con `late:true`: se adjunta sin relanzar. Se activa solo si se detecta un packer. Con `captures` no graba el arranque.
-- **`procs`**: por defecto la traza solo cubre el proceso principal. Muchas apps corren su motor de red/contenido en un **proceso hijo** aparte (uno con nombre `paquete:sufijo`, por ejemplo `com.example.app:catalog` o `:streaming`), y ahí no verías nada. Pásalos en `procs` (nombre completo, separados por coma, hasta 8) y el daemon los **vigila y les inyecta el agente en cuanto spawnean** —incluso si el hijo no arranca hasta que das Play—, con una sesión por proceso. Para descubrir qué procesos tiene la app usa [inspector_modules](memoria-nativa.md) con `procs:true`. No lo atiende `late:true` (ese camino solo toca el principal).
+- **`procs`**: por defecto la traza solo cubre el proceso principal. Muchas apps corren su motor de red/contenido en un **proceso hijo** aparte (uno con nombre `paquete:sufijo`, por ejemplo `com.example.app:catalog` o `:streaming`), y ahí no verías nada. Pásalos en `procs` (nombre completo, separados por coma, hasta 8) y el daemon los **vigila y les inyecta el agente en cuanto spawnean** —incluso si el hijo no arranca hasta que das Play, hasta 180 s—. Cada hijo se graba como **otra sesión de la misma app**, con el proceso en el nombre (`Sesión 1.0 · pid 8123 · com.example.app:catalog`): búscala con [inspector_sessions](traza-y-estado.md) y pasa su `id` como `session` a `inspector_trace`/`inspector_events`/`inspector_network`. `live` sigue siendo el proceso principal. Si un hijo no aparece a tiempo, la sesión principal lo avisa en su `notice`. El hijo graba traza y eventos del agente; capturas, vigilancias e intervención siguen siendo del principal. Para descubrir qué procesos tiene la app usa [inspector_modules](memoria-nativa.md) con `procs:true`. No lo atiende `late:true` (ese camino solo toca el principal).
 - **`captures` / `preset` / `resetCaptures`**: arman capturas de métodos antes de relanzar, así atrapas las primeras llamadas del arranque. `preset:"crypto"` se puede combinar con `captures`. Se leen luego con [inspector_capture](capturas.md) (`list`, `get`, y `ops` para agrupar operaciones crypto y recalcular HMAC/digest; GCM y asimétrico salen con clave y claro pero `recomputed:"n/a"`). Se corta en el primer error sin relanzar. Respuesta: `{steps:[{method,applied,state,reason}], cleared, launched, launch:{ready,sessionId,pid}}`.
 - **`wait` / `waitSeconds`**: el launch es asíncrono. Sin `wait`, responde `state:"starting"` y la app tarda unos 10 s en quedar grabando. Con `wait:true` la llamada espera una sesión viva nueva y devuelve además `{ready:true, sessionId, pid}`.
 
@@ -8936,7 +8940,7 @@ Devuelve el estado tras deshacer.
 
 ======================================================================
 # Red: HTTP, WebSocket, pcap, Postman y WebView
-# fuente: https://lordmacu.github.io/app-inspector/mcp/red/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/red/
 ======================================================================
 
 # Red: HTTP, WebSocket, pcap, Postman y WebView
@@ -9230,7 +9234,7 @@ Para qué sirve: operar sobre el WebView de cualquier app (por `pkg`, o por `pid
 
 ======================================================================
 # Traza, eventos, búsqueda de valores y estado en vivo
-# fuente: https://lordmacu.github.io/app-inspector/mcp/traza-y-estado/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/mcp/traza-y-estado/
 ======================================================================
 
 # Traza, eventos, búsqueda de valores y estado en vivo
@@ -9758,7 +9762,7 @@ Para qué sirve: cuando ya tienes una sesión grabada (o la viva) y quieres sabe
 
 ======================================================================
 # ctl: leer, llamar e intervenir
-# fuente: https://lordmacu.github.io/app-inspector/cli/ctl-intervenir/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/cli/ctl-intervenir/
 ======================================================================
 
 # ctl: leer, llamar e intervenir
@@ -10223,7 +10227,7 @@ Salida: una línea `[iv] paso k: <línea>` por paso seguida de lo que responde e
 
 ======================================================================
 # ctl: lanzar, administrar y sesiones
-# fuente: https://lordmacu.github.io/app-inspector/cli/ctl-lanzar/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/cli/ctl-lanzar/
 ======================================================================
 
 # ctl: lanzar, administrar y sesiones
@@ -10661,7 +10665,7 @@ Durante 20 segundos imprime una línea por intercambio de red y bajo cada una su
 
 ======================================================================
 # ctl: heap Java, capturas y memoria directa
-# fuente: https://lordmacu.github.io/app-inspector/cli/ctl-memoria/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/cli/ctl-memoria/
 ======================================================================
 
 # ctl: heap Java, capturas y memoria directa
@@ -11500,7 +11504,7 @@ Devuelve `{sessionId, handle, total, offset, len, kind, encoding, chunk, more}`;
 
 ======================================================================
 # ctl: memoria nativa, ganchos nativos y hwbp
-# fuente: https://lordmacu.github.io/app-inspector/cli/ctl-nativo/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/cli/ctl-nativo/
 ======================================================================
 
 # ctl: memoria nativa, ganchos nativos y hwbp
@@ -11983,7 +11987,7 @@ Devuelve `{devicePath, bytes}`: el archivo queda **en el dispositivo**.
 
 ======================================================================
 # ctl: traza, red, pantalla y análisis
-# fuente: https://lordmacu.github.io/app-inspector/cli/ctl-observar/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/cli/ctl-observar/
 ======================================================================
 
 # ctl: traza, red, pantalla y análisis
@@ -12957,7 +12961,7 @@ Devuelve `{columns, rows, rowCount, truncated}`; `truncated:true` si había más
 
 ======================================================================
 # Referencia del CLI
-# fuente: https://lordmacu.github.io/app-inspector/cli/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/cli/
 ======================================================================
 
 # Referencia del CLI
@@ -13161,7 +13165,7 @@ Detalle en [CLI de Node](node.md). `help` y `devices` no tienen equivalente MCP 
 
 ======================================================================
 # CLI de Node: `inspector`
-# fuente: https://lordmacu.github.io/app-inspector/cli/node/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/cli/node/
 ======================================================================
 
 # CLI de Node: `inspector`
@@ -14387,7 +14391,7 @@ Escribe `Panel del Inspector: http://127.0.0.1:<puerto>  (serial …)` y se qued
 
 ======================================================================
 # Cómo funciona por dentro
-# fuente: https://lordmacu.github.io/app-inspector/guias/como-funciona/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/como-funciona/
 ======================================================================
 
 # Cómo funciona por dentro
@@ -14525,7 +14529,7 @@ Un handle **no es una dirección**: es una etiqueta de JVMTI sobre un objeto viv
 
 ======================================================================
 # Decodificadores de respuesta
-# fuente: https://lordmacu.github.io/app-inspector/guias/decodificadores/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/decodificadores/
 ======================================================================
 
 # Decodificadores de respuesta
@@ -14663,7 +14667,7 @@ Con recetas cargadas, el MCP pide el cuerpo hasta 64 KB (en vez del recorte habi
 
 ======================================================================
 # La app en el teléfono: Apps, permisos y burbuja
-# fuente: https://lordmacu.github.io/app-inspector/guias/en-el-telefono/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/en-el-telefono/
 ======================================================================
 
 # La app en el teléfono: Apps, permisos y burbuja
@@ -14832,7 +14836,7 @@ La burbuja, `inspector_*` (MCP) y `ctl` (CLI) **consultan la misma sesión**: lo
 
 ======================================================================
 # Glosario
-# fuente: https://lordmacu.github.io/app-inspector/guias/glosario/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/glosario/
 ======================================================================
 
 # Glosario
@@ -14958,7 +14962,7 @@ Lista alfabética de los términos que aparecen en el sitio, con una definición
 
 ======================================================================
 # El panel web
-# fuente: https://lordmacu.github.io/app-inspector/guias/panel-web/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/panel-web/
 ======================================================================
 
 # El panel web
@@ -15076,7 +15080,7 @@ Con `--read-only`, las acciones que modifican (por ejemplo deshacer intervencion
 
 ======================================================================
 # Para desarrolladores del inspector
-# fuente: https://lordmacu.github.io/app-inspector/guias/para-desarrolladores/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/para-desarrolladores/
 ======================================================================
 
 # Para desarrolladores del inspector
@@ -15085,7 +15089,7 @@ Esta guía es para quien quiere **compilar y contribuir al propio App Inspector*
 
 ## Estructura del repo
 
-Código en [GitHub](https://github.com/lordmacu/app-inspector). El mapa de módulos sale del [README](https://github.com/lordmacu/app-inspector/blob/main/README.md):
+Código en [GitHub](https://github.com/lordmacu/frodo-the-app-inspector). El mapa de módulos sale del [README](https://github.com/lordmacu/frodo-the-app-inspector/blob/main/README.md):
 
 | Ruta | Qué es |
 |---|---|
@@ -15119,7 +15123,7 @@ Para desplegar en un teléfono físico sigue el [runbook de despliegue](telefono
 | Agente nativo | pruebas propias en `agent/test/` (un `*_test.cpp` por módulo, con `test_main.cpp`) |
 | De punta a punta | `tools/e2e-*.ps1`, sobre la app de prueba y un dispositivo o emulador |
 
-Estas mismas líneas están en el [`CLAUDE.md`](https://github.com/lordmacu/app-inspector/blob/main/CLAUDE.md) del repo, que es la guía para agentes.
+Estas mismas líneas están en el [`CLAUDE.md`](https://github.com/lordmacu/frodo-the-app-inspector/blob/main/CLAUDE.md) del repo, que es la guía para agentes.
 
 ## La app de prueba (fixture)
 
@@ -15129,7 +15133,7 @@ Estas mismas líneas están en el [`CLAUDE.md`](https://github.com/lordmacu/app-
 adb shell am start -f 0x20000000 -n com.lordmacu.fixture/.MainActivity --es scenario intervene --ei seconds 10
 ```
 
-El despachador está en [`MainActivity.kt`](https://github.com/lordmacu/app-inspector/blob/main/fixture/src/main/java/com/lordmacu/fixture/MainActivity.kt) (`maybeRunScenario`). Escenarios que reconoce:
+El despachador está en [`MainActivity.kt`](https://github.com/lordmacu/frodo-the-app-inspector/blob/main/fixture/src/main/java/com/lordmacu/fixture/MainActivity.kt) (`maybeRunScenario`). Escenarios que reconoce:
 
 | `scenario` | Qué ejercita |
 |---|---|
@@ -15167,13 +15171,13 @@ Corre `npm test` tras añadir una herramienta, un comando o una receta.
 - [Cómo funciona por dentro](como-funciona.md)
 - [Referencia del MCP](../mcp/index.md)
 - [Recetas](../recetas/index.md)
-- [Repositorio en GitHub](https://github.com/lordmacu/app-inspector)
+- [Repositorio en GitHub](https://github.com/lordmacu/frodo-the-app-inspector)
 
 
 
 ======================================================================
 # Permisos y modo solo lectura
-# fuente: https://lordmacu.github.io/app-inspector/guias/permisos/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/permisos/
 ======================================================================
 
 # Permisos y modo solo lectura
@@ -15293,7 +15297,7 @@ Además, otras herramientas siguen disponibles pero rechazan algunas acciones co
 
 ======================================================================
 # Protocolo binario (agente ↔ Inspector)
-# fuente: https://lordmacu.github.io/app-inspector/guias/protocolo/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/protocolo/
 ======================================================================
 
 # Protocolo binario (agente ↔ Inspector)
@@ -15755,7 +15759,7 @@ Sin subir la versión (sigue en 3). Comandos `0x9F-0xA1` y los bits `256`/`512`/
 
 ======================================================================
 # Red nativa: por dónde empezar
-# fuente: https://lordmacu.github.io/app-inspector/guias/red-nativa/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/red-nativa/
 ======================================================================
 
 # Red nativa: por dónde empezar
@@ -15867,7 +15871,7 @@ tools/ctl.ps1 app-launch com.example.app --native-tls --memcap libejemplo.so
 
 ======================================================================
 # Solución de problemas y límites
-# fuente: https://lordmacu.github.io/app-inspector/guias/solucion-de-problemas/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/solucion-de-problemas/
 ======================================================================
 
 # Solución de problemas y límites
@@ -15989,7 +15993,7 @@ Cada sesión del MCP habla con **un solo dispositivo a la vez**. `inspector_devi
 
 ======================================================================
 # Desplegar en un teléfono físico
-# fuente: https://lordmacu.github.io/app-inspector/guias/telefono-fisico/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/telefono-fisico/
 ======================================================================
 
 # Desplegar en un teléfono físico
@@ -16158,7 +16162,7 @@ Más casos: [Solución de problemas](solucion-de-problemas.md).
 
 ======================================================================
 # Capturar TLS y UDP con ganchos de hardware
-# fuente: https://lordmacu.github.io/app-inspector/guias/tls-udp-hardware/
+# fuente: https://lordmacu.github.io/frodo-the-app-inspector/guias/tls-udp-hardware/
 ======================================================================
 
 # Capturar TLS y UDP con ganchos de hardware

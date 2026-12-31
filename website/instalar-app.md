@@ -8,9 +8,9 @@ Primero obtén el APK — **descarga el de release** (sin compilar) o **compila 
 
 === "Opción A — Descargar el release (recomendada)"
 
-    Descarga el APK ya compilado y firmado desde las **[Releases](https://github.com/lordmacu/app-inspector/releases/latest)** del repositorio:
+    Descarga el APK ya compilado y firmado desde las **[Releases](https://github.com/lordmacu/frodo-the-app-inspector/releases/latest)** del repositorio:
 
-    - Directo: **[app-release.apk](https://github.com/lordmacu/app-inspector/releases/latest/download/app-release.apk)**
+    - Directo: **[app-release.apk](https://github.com/lordmacu/frodo-the-app-inspector/releases/latest/download/app-release.apk)**
 
     No necesitas Android SDK ni Gradle.
 

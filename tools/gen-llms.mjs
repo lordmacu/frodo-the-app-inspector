@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docs = path.join(root, 'website');
-const SITE = 'https://lordmacu.github.io/app-inspector/';
+const SITE = 'https://lordmacu.github.io/frodo-the-app-inspector/';
 
 function walk(dir) {
   const out = [];
