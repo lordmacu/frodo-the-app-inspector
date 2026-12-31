@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="website/assets/banner.svg" alt="Frodo – The App Inspector" width="820">
+  <img src="website/assets/banner.jpg" alt="Frodo – The App Inspector" width="820">
 </p>
 
 <h1 align="center">Frodo – The App Inspector</h1>
