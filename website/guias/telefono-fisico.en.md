@@ -1,6 +1,6 @@
 # Deploying on a physical phone
 
-On an emulator almost everything works out of the box (SELinux runs in *Permissive*). On a real phone rooted with Magisk, extra steps appear: SELinux in *Enforcing*, an accessibility service that turns off when you reinstall, apps with anti-tamper. This guide is a general runbook to get App Inspector working on **any** Magisk phone and to diagnose the typical failures.
+On an emulator almost everything works out of the box (SELinux runs in *Permissive*). On a real phone rooted with Magisk, extra steps appear: SELinux in *Enforcing*, an accessibility service that turns off when you reinstall, apps with anti-tamper. This guide is a general runbook to get Frodo working on **any** Magisk phone and to diagnose the typical failures.
 
 In the examples, `SERIAL` is your device's serial (`adb devices`) and `com.example.app` is the app you want to inspect.
 

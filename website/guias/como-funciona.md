@@ -1,6 +1,6 @@
 # Cómo funciona por dentro
 
-Esta guía explica qué piezas intervienen cuando inspeccionas una app Android con App Inspector, cómo se hablan entre sí y qué significan conceptos que verás en las respuestas del MCP: sesión, protocolo, recortes y handles. Está pensada para quien quiere entender qué pasa debajo, no solo qué herramienta llamar.
+Esta guía explica qué piezas intervienen cuando inspeccionas una app Android con Frodo, cómo se hablan entre sí y qué significan conceptos que verás en las respuestas del MCP: sesión, protocolo, recortes y handles. Está pensada para quien quiere entender qué pasa debajo, no solo qué herramienta llamar.
 
 ## Las piezas
 

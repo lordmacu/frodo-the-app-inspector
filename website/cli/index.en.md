@@ -1,6 +1,6 @@
 # CLI reference
 
-App Inspector ships **two CLIs** for the PC. They do almost the same as the [MCP](../mcp/index.md), but from the terminal.
+Frodo ships **two CLIs** for the PC. They do almost the same as the [MCP](../mcp/index.md), but from the terminal.
 
 | | `ctl` | `inspector` (Node) |
 |---|---|---|

@@ -1,14 +1,16 @@
-# App Inspector
+# Frodo – The App Inspector
+
+*No es Frida. Es Frodo: pequeño, discreto y capaz de llegar al corazón de Mordor sin romper la puerta.*
 
 Inspección **dinámica** de apps Android que corren en un dispositivo **con root** (aunque sean release y estén ofuscadas): qué métodos se ejecutan y con qué datos, red, pantalla, heap y memoria nativa. Con permiso explícito, además llama métodos y cambia valores o respuestas de red. **No modifica ni re-firma el APK.**
 
 Se maneja desde **Claude** a través de un servidor **MCP** (`app-inspector`), o desde la PC con un CLI.
 
-[¿Qué es App Inspector, qué ventajas tiene y cómo se compara con otras herramientas?](que-es.md)
+[¿Qué es Frodo, qué ventajas tiene y cómo se compara con otras herramientas?](que-es.md)
 
 ## Cómo encaja
 
-- **App Inspector** (Android, Kotlin): la app en el dispositivo — pantalla *Apps*, burbuja flotante con panel (traza, red, eventos, pantalla, memoria, intervenir) y un servicio de accesibilidad.
+- **App del teléfono** (Android, Kotlin; en pantalla se llama «App Inspector»): la app en el dispositivo — pantalla *Apps*, burbuja flotante con panel (traza, red, eventos, pantalla, memoria, intervenir) y un servicio de accesibilidad.
 - **Agente JVMTI** (C/C++, dentro del APK): se carga en la app objetivo y la observa o interviene.
 - **Daemon root** (`inspectord`): lanza las apps con el agente.
 - **CLI + servidor MCP** (Node, en la PC): expone las herramientas `inspector_*` a Claude, hablando con el dispositivo por `adb`.

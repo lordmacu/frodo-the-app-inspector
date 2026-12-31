@@ -1,6 +1,6 @@
 # Solución de problemas y límites
 
-Esta página reúne en un solo lugar los problemas más comunes al usar App Inspector y sus límites reales, con la forma **síntoma → causa → solución**. Está pensada para quien ya instaló la app y el MCP ([instalar la app](../instalar-app.md), [instalar el MCP](../instalar-mcp.md)) y se topa con una respuesta vacía, un error o algo que "no hace nada". Los mensajes entre comillas están tal como salen del código o de los manuales del repo.
+Esta página reúne en un solo lugar los problemas más comunes al usar Frodo y sus límites reales, con la forma **síntoma → causa → solución**. Está pensada para quien ya instaló la app y el MCP ([instalar la app](../instalar-app.md), [instalar el MCP](../instalar-mcp.md)) y se topa con una respuesta vacía, un error o algo que "no hace nada". Los mensajes entre comillas están tal como salen del código o de los manuales del repo.
 
 !!! tip "Primer gesto"
     Ante cualquier duda llama `inspector_help` sin argumentos: devuelve el índice completo (flujo, todas las herramientas y los temas). `inspector_help estado` muestra la situación actual del Inspector (dispositivo, solo lectura, apps y permisos).

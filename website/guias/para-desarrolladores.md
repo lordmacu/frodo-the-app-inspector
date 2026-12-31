@@ -1,6 +1,6 @@
 # Para desarrolladores del inspector
 
-Esta guía es para quien quiere **compilar y contribuir al propio App Inspector** (su código, sus pruebas o este sitio), no para quien inspecciona una app objetivo. Si solo quieres usarlo, empieza por [Instalar la app](../instalar-app.md) y [Instalar el MCP](../instalar-mcp.md). Para entender cómo se hablan las piezas, lee [Cómo funciona por dentro](como-funciona.md).
+Esta guía es para quien quiere **compilar y contribuir al propio Frodo** (su código, sus pruebas o este sitio), no para quien inspecciona una app objetivo. Si solo quieres usarlo, empieza por [Instalar la app](../instalar-app.md) y [Instalar el MCP](../instalar-mcp.md). Para entender cómo se hablan las piezas, lee [Cómo funciona por dentro](como-funciona.md).
 
 ## Estructura del repo
 

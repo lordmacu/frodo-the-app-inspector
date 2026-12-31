@@ -2,7 +2,7 @@
 
 <small>Level: Intermediate · ⏱ ~15 min · Tools: `inspector_launch`, `inspector_find_value`, `inspector_trace`, `inspector_stop`</small>
 
-Today we'll solve a question that comes up in almost any analysis: "I see this token on screen (or in a request); who made it?". In a release, obfuscated app, reading the code to find out is slow and often impossible. With App Inspector we do the opposite: we search for the value while the app runs and the inspector tells us which method returned it, which layers it went through and in which network response it arrived.
+Today we'll solve a question that comes up in almost any analysis: "I see this token on screen (or in a request); who made it?". In a release, obfuscated app, reading the code to find out is slow and often impossible. With Frodo we do the opposite: we search for the value while the app runs and the inspector tells us which method returned it, which layers it went through and in which network response it arrived.
 
 We'll use the test app's `analysis` scenario, which moves two known values: one that is born in a method (`fx-origen-7731`) and another that arrives over HTTPS (`fx-red-5521`).
 

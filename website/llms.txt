@@ -1,4 +1,4 @@
-# App Inspector
+# Frodo – The App Inspector
 
 > Inspección dinámica de apps Android en un dispositivo con root (aunque sean release y ofuscadas): mira métodos y datos en ejecución, red, pantalla, heap y memoria nativa; y, con permiso, llama métodos y cambia valores o respuestas de red. No modifica ni re-firma el APK.
 
@@ -6,10 +6,10 @@
 
 ## General
 
-- [App Inspector](https://lordmacu.github.io/frodo-the-app-inspector/)
+- [Frodo – The App Inspector](https://lordmacu.github.io/frodo-the-app-inspector/)
 - [Instalar la app (APK)](https://lordmacu.github.io/frodo-the-app-inspector/instalar-app/)
 - [Instalar el MCP](https://lordmacu.github.io/frodo-the-app-inspector/instalar-mcp/)
-- [Qué es App Inspector](https://lordmacu.github.io/frodo-the-app-inspector/que-es/)
+- [Qué es Frodo](https://lordmacu.github.io/frodo-the-app-inspector/que-es/)
 
 ## Recetas (flujos paso a paso)
 

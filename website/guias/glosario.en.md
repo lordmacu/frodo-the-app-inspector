@@ -10,7 +10,7 @@ Entries keep the order of the original (Spanish) names, which match the UI label
 ## A
 
 **JVMTI agent (Agente JVMTI)**
-:   Native library (C/C++) loaded inside the target app that observes it using JVMTI, ART's tooling interface. It is what lets you see methods, heap and network without modifying or re-signing the APK. It is loaded when the app starts or attached to an already running process (*late-attach*). See [What is App Inspector](../que-es.md).
+:   Native library (C/C++) loaded inside the target app that observes it using JVMTI, ART's tooling interface. It is what lets you see methods, heap and network without modifying or re-signing the APK. It is loaded when the app starts or attached to an already running process (*late-attach*). See [What is Frodo](../que-es.md).
 
 **Anti-tamper**
 :   App code that, at startup or periodically, looks for signs that someone is inspecting it (loaded modules, `/proc/self/maps`, `TracerPid`, code modifications) and reacts: it hangs at the splash screen or aborts. It is the reason *late-attach* and agentless hardware breakpoints exist. See [Getting into an app with anti-tamper](../recetas/anti-tamper-late.md).
@@ -117,4 +117,4 @@ Entries keep the order of the original (Spanish) names, which match the UI label
 - [MCP reference](../mcp/index.md)
 - [CLI reference](../cli/index.md)
 - [Recipes](../recetas/index.md)
-- [What is App Inspector](../que-es.md)
+- [What is Frodo](../que-es.md)

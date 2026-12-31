@@ -38,7 +38,7 @@ const files = walk(docs).sort((a, b) => grp(a) - grp(b) || (rel(a) < rel(b) ? -1
 const LEAD = 'Inspección dinámica de apps Android en un dispositivo con root (aunque sean release y ofuscadas): mira métodos y datos en ejecución, red, pantalla, heap y memoria nativa; y, con permiso, llama métodos y cambia valores o respuestas de red. No modifica ni re-firma el APK.';
 
 // --- llms-full.txt: toda la doc en un archivo ---
-let full = `# App Inspector — documentación completa (para agentes)\n\n> ${LEAD}\n> Sitio: ${SITE} · Este archivo concatena TODA la documentación para que un agente la ingiera de una. Generado por tools/gen-llms.mjs — no editar a mano.\n`;
+let full = `# Frodo – The App Inspector — documentación completa (para agentes)\n\n> ${LEAD}\n> Sitio: ${SITE} · Este archivo concatena TODA la documentación para que un agente la ingiera de una. Generado por tools/gen-llms.mjs — no editar a mano.\n`;
 for (const f of files) {
   const md = readFileSync(f, 'utf8').trim();
   full += `\n\n\n${'='.repeat(70)}\n# ${title(md, f)}\n# fuente: ${url(f)}\n${'='.repeat(70)}\n\n${md}\n`;
@@ -47,7 +47,7 @@ writeFileSync(path.join(docs, 'llms-full.txt'), full);
 
 // --- llms.txt: índice curado con links ---
 const LABEL = { '': 'General', recetas: 'Recetas (flujos paso a paso)', mcp: 'Referencia del MCP', cli: 'CLI (Node)', guias: 'Guías' };
-let idx = `# App Inspector\n\n> ${LEAD}\n\n> Toda la documentación en un solo archivo: ${SITE}llms-full.txt\n`;
+let idx = `# Frodo – The App Inspector\n\n> ${LEAD}\n\n> Toda la documentación en un solo archivo: ${SITE}llms-full.txt\n`;
 let cur = null;
 for (const f of files) {
   if (top(f) !== cur) { cur = top(f); idx += `\n## ${LABEL[cur] ?? cur}\n\n`; }

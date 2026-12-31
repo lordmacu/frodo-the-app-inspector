@@ -464,7 +464,7 @@ Purpose: get at a glance what happened in a session: threads, network and except
 
 ## `inspector_panel` — Web panel
 
-Purpose: open (or query) App Inspector's web panel, a browser page to look at and operate by hand the same things the MCP does (trace, events, network, exceptions, heap, object, state…).
+Purpose: open (or query) Frodo's web panel, a browser page to look at and operate by hand the same things the MCP does (trace, events, network, exceptions, heap, object, state…).
 
 | | |
 |---|---|

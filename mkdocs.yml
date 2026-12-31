@@ -1,4 +1,4 @@
-site_name: App Inspector
+site_name: Frodo – The App Inspector
 site_description: >-
   Inspección dinámica de apps Android con root — métodos, red, pantalla, heap y
   memoria nativa — manejada desde Claude por un servidor MCP.
@@ -6,7 +6,7 @@ site_url: https://lordmacu.github.io/frodo-the-app-inspector/
 repo_url: https://github.com/lordmacu/frodo-the-app-inspector
 repo_name: lordmacu/frodo-the-app-inspector
 docs_dir: website
-copyright: App Inspector
+copyright: Frodo – The App Inspector
 
 theme:
   name: material
@@ -37,7 +37,7 @@ theme:
 
 nav:
   - Inicio: index.md
-  - Qué es App Inspector: que-es.md
+  - Qué es Frodo: que-es.md
   - Primeros pasos:
       - Instalar la app (APK): instalar-app.md
       - Instalar el MCP: instalar-mcp.md
@@ -118,7 +118,7 @@ plugins:
           build: true
           nav_translations:
             Inicio: Home
-            Qué es App Inspector: What is App Inspector
+            Qué es Frodo: What is Frodo
             Guías: Guides
             Cómo funciona por dentro: How it works inside
             La app en el teléfono: The app on the phone

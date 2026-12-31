@@ -334,7 +334,7 @@ function fitHelp(topic, full, section) {
 
 async function helpRun(a, ctx) {
   if (!a.topic) return {
-    primerPaso: 'Índice completo de App Inspector. Flujo típico: inspector_apps (elige un pkg habilitado) → inspector_launch {trace:true} → observar → (con permiso: inspector_permission) intervenir → inspector_undo_all al terminar. Para la invocación exacta de una tool mirá su esquema; para una tarea concreta, inspector_help <tema>.',
+    primerPaso: 'Índice completo de App Inspector. Flujo típico: inspector_apps (elige un pkg habilitado) → inspector_launch {trace:true} → observar → (con permiso: inspector_permission) intervenir → inspector_undo_all al terminar. Para la invocación exacta de una tool mira su esquema; para una tarea concreta, inspector_help <tema>.',
     herramientas: toolsIndex(toolDefinitions({ readOnly: ctx.readOnly })),
     index: helpIndex(),
   };
@@ -352,7 +352,7 @@ export function toolDefinitions({ readOnly = false } = {}) {
       { action: z.enum(['list', 'use', 'prepare']), serial: z.string().regex(/^[A-Za-z0-9._:-]{1,64}$/, 'serial no válido').optional().describe('Serial de adb (de action=list), para use') },
       { readOnlyHint: false, destructiveHint: false, openWorldHint: false }, (a, ctx) => deviceRun(a, ctx)),
     def('inspector_help', 'Ayuda de App Inspector',
-      `Qué puede y qué no puede hacer App Inspector. Sin topic: índice completo (primerPaso con el flujo, herramientas = TODAS las tools con su título, index = los temas) — el primer gesto si no sabés por dónde empezar. section: solo una sección "## " del tema (número o prefijo del título; los temas largos llegan recortados con la lista sections). topic "estado": situación actual (dispositivo, solo lectura, apps y permisos). Temas: ${Object.keys(TOPICS).join(', ')}.`,
+      `Qué puede y qué no puede hacer App Inspector. Sin topic: índice completo (primerPaso con el flujo, herramientas = TODAS las tools con su título, index = los temas) — el primer gesto si no sabes por dónde empezar. section: solo una sección "## " del tema (número o prefijo del título; los temas largos llegan recortados con la lista sections). topic "estado": situación actual (dispositivo, solo lectura, apps y permisos). Temas: ${Object.keys(TOPICS).join(', ')}.`,
       { topic: z.string().optional().describe('Tema de la ayuda (sin él, el índice)'),
         section: z.string().min(1).max(100).optional().describe('Solo esa sección `## ` del tema: su número inicial ("0" casa "## 0. Receta…") o el principio de su título. Un tema largo sin section trae `sections` (los títulos) y el comienzo') }, RO, (a, ctx) => helpRun(a, ctx)),
     def('inspector_panel', 'Panel web',

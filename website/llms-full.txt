@@ -1,4 +1,4 @@
-# App Inspector — documentación completa (para agentes)
+# Frodo – The App Inspector — documentación completa (para agentes)
 
 > Inspección dinámica de apps Android en un dispositivo con root (aunque sean release y ofuscadas): mira métodos y datos en ejecución, red, pantalla, heap y memoria nativa; y, con permiso, llama métodos y cambia valores o respuestas de red. No modifica ni re-firma el APK.
 > Sitio: https://lordmacu.github.io/frodo-the-app-inspector/ · Este archivo concatena TODA la documentación para que un agente la ingiera de una. Generado por tools/gen-llms.mjs — no editar a mano.
@@ -6,21 +6,23 @@
 
 
 ======================================================================
-# App Inspector
+# Frodo – The App Inspector
 # fuente: https://lordmacu.github.io/frodo-the-app-inspector/
 ======================================================================
 
-# App Inspector
+# Frodo – The App Inspector
+
+*No es Frida. Es Frodo: pequeño, discreto y capaz de llegar al corazón de Mordor sin romper la puerta.*
 
 Inspección **dinámica** de apps Android que corren en un dispositivo **con root** (aunque sean release y estén ofuscadas): qué métodos se ejecutan y con qué datos, red, pantalla, heap y memoria nativa. Con permiso explícito, además llama métodos y cambia valores o respuestas de red. **No modifica ni re-firma el APK.**
 
 Se maneja desde **Claude** a través de un servidor **MCP** (`app-inspector`), o desde la PC con un CLI.
 
-[¿Qué es App Inspector, qué ventajas tiene y cómo se compara con otras herramientas?](que-es.md)
+[¿Qué es Frodo, qué ventajas tiene y cómo se compara con otras herramientas?](que-es.md)
 
 ## Cómo encaja
 
-- **App Inspector** (Android, Kotlin): la app en el dispositivo — pantalla *Apps*, burbuja flotante con panel (traza, red, eventos, pantalla, memoria, intervenir) y un servicio de accesibilidad.
+- **App del teléfono** (Android, Kotlin; en pantalla se llama «App Inspector»): la app en el dispositivo — pantalla *Apps*, burbuja flotante con panel (traza, red, eventos, pantalla, memoria, intervenir) y un servicio de accesibilidad.
 - **Agente JVMTI** (C/C++, dentro del APK): se carga en la app objetivo y la observa o interviene.
 - **Daemon root** (`inspectord`): lanza las apps con el agente.
 - **CLI + servidor MCP** (Node, en la PC): expone las herramientas `inspector_*` a Claude, hablando con el dispositivo por `adb`.
@@ -200,17 +202,34 @@ Referencia completa de las herramientas: [`mcp/index.md`](mcp/index.md) · CLI d
 
 
 ======================================================================
-# Qué es App Inspector
+# Qué es Frodo
 # fuente: https://lordmacu.github.io/frodo-the-app-inspector/que-es/
 ======================================================================
 
-# Qué es App Inspector
+# Qué es Frodo
 
-App Inspector es una herramienta de **análisis dinámico de apps Android** en un dispositivo con **root**. Observa una app mientras se ejecuta (métodos y datos, red, pantalla, heap, memoria nativa), aunque sea una build *release* y esté ofuscada, y **no modifica ni re-firma el APK**. Con permiso explícito también puede llamar métodos y cambiar valores o respuestas de red.
+Frodo es una herramienta de **análisis dinámico de apps Android** en un dispositivo con **root**. Observa una app mientras se ejecuta (métodos y datos, red, pantalla, heap, memoria nativa), aunque sea una build *release* y esté ofuscada, y **no modifica ni re-firma el APK**. Con permiso explícito también puede llamar métodos y cambiar valores o respuestas de red.
 
 Se maneja desde **Claude** mediante un servidor **MCP** ([referencia](mcp/index.md)), desde la PC con un **CLI** ([referencia](cli/index.md)) o en el propio teléfono con la **burbuja** flotante.
 
 **Para quién es:** quien depura su propia app en producción, quien investiga cómo se comporta una app o un protocolo, y QA.
+
+## Por qué Frodo
+
+A Mordor no se entra derribando la puerta. Una app en producción es una tierra cerrada: está compilada, muchas veces ofuscada, y cifra lo que habla. El agente de este proyecto hace lo que hizo Frodo: entra sin romper nada, mira desde dentro y vuelve para contarlo.
+
+| Pieza | Quién es | Qué hace |
+|---|---|---|
+| Agente JVMTI | **Frodo** | Entra en la app y observa desde dentro de su proceso. |
+| Daemon root `inspectord` | **Sam** | Lleva a Frodo hasta allí: lanza la app y carga el agente. |
+| Claude u otro agente IA, por MCP | **Gandalf** | Hace las preguntas y elige el próximo paso. |
+| Root | **El Anillo** | Da el poder para hacer el viaje. Conviene usarlo con cuidado. |
+| La app que inspeccionas | **Mordor** | El territorio cerrado que quieres entender. |
+
+El nombre también es un guiño a Frida, pero no hay parentesco: Frodo no es un fork ni un módulo suyo.
+
+!!! note "Antes se llamaba App Inspector"
+    La app del teléfono, su servicio de accesibilidad, el servidor MCP (`app-inspector`) y los comandos conservan ese nombre. Cuando esta documentación dice «App Inspector», habla de lo que verás escrito en la pantalla del teléfono.
 
 ## Cómo encaja
 
@@ -218,7 +237,7 @@ Se maneja desde **Claude** mediante un servidor **MCP** ([referencia](mcp/index.
 Agente JVMTI (dentro de la app objetivo)
       |   socket local
       v
-App Inspector + daemon root (en el teléfono)
+App del teléfono + daemon root
       |   adb
       v
 CLI / servidor MCP (en la PC)
@@ -228,7 +247,7 @@ Claude
 ```
 
 - **Agente JVMTI** (C/C++): se carga en la app objetivo y la observa.
-- **App Inspector** (Kotlin) y **daemon root** `inspectord`: guardan las sesiones, lanzan las apps con el agente y atienden las consultas.
+- **App del teléfono** (Kotlin) y **daemon root** `inspectord`: guardan las sesiones, lanzan las apps con el agente y atienden las consultas.
 - **CLI y servidor MCP** (Node, en la PC): exponen las herramientas `inspector_*`.
 
 Para instalarlo: [instalar la app](instalar-app.md) y [instalar el MCP](instalar-mcp.md).
@@ -246,7 +265,7 @@ Para instalarlo: [instalar la app](instalar-app.md) y [instalar el MCP](instalar
 
 ## Comparación
 
-| | App Inspector | Frida / Objection | Xposed / LSPosed | Proxy MITM | jadx (estático) | Depurador de Android Studio |
+| | Frodo | Frida / Objection | Xposed / LSPosed | Proxy MITM | jadx (estático) | Depurador de Android Studio |
 |---|---|---|---|---|---|---|
 | ¿Necesita root? | ✅ Sí, siempre | ⚠️ frida-server sí; el gadget no, pero reempaqueta | ✅ Sí | ❌ No (la CA en Android 7+ suele exigir root o modificar la app) | ❌ No | ⚠️ No, si la app es depurable |
 | ¿Modifica el APK? | ❌ No | ⚠️ Solo con el gadget | ❌ No | ⚠️ A veces, para confiar en la CA | ❌ No | ❌ No |
@@ -265,15 +284,15 @@ Para instalarlo: [instalar la app](instalar-app.md) y [instalar el MCP](instalar
 
 ## Cuándo usar cada una
 
-App Inspector no reemplaza a todas las demás:
+Frodo no reemplaza a todas las demás:
 
-- **jadx + App Inspector:** jadx para leer el código, App Inspector para verlo ejecutarse con datos reales.
+- **jadx + Frodo:** jadx para leer el código, Frodo para verlo ejecutarse con datos reales.
 - **Frida:** si necesitas iOS, escritorio o scripts muy a medida.
 - **Proxy MITM:** si solo necesitas el tráfico y la app no hace pinning.
 - **Android Studio:** para tu propia app depurable.
 
 !!! tip "Combínalas"
-    Son complementarias: lo que lees en jadx lo compruebas en ejecución con App Inspector.
+    Son complementarias: lo que lees en jadx lo compruebas en ejecución con Frodo.
 
 ## Límites
 
@@ -286,7 +305,7 @@ App Inspector no reemplaza a todas las demás:
 
 ## Uso previsto
 
-App Inspector es una herramienta de análisis dinámico y depuración, para investigación técnica y desarrollo de integraciones. Úsala en dispositivos propios con apps instaladas legítimamente.
+Frodo es una herramienta de análisis dinámico y depuración, para investigación técnica y desarrollo de integraciones. Úsala en dispositivos propios con apps instaladas legítimamente.
 
 Siguiente paso: [instalar la app](instalar-app.md), [instalar el MCP](instalar-mcp.md) y la [referencia del MCP](mcp/index.md).
 
@@ -2610,7 +2629,7 @@ Nota: el escenario termina a los ~5 s; si el pid cambia al relanzar (no debería
 
 <small>Nivel: Intermedio · ⏱ ~3 min · Herramientas: `inspector_dex_dump`, `inspector_class_dump`, `inspector_decompile`</small>
 
-Ya bajaste un `.dex` de la memoria de la app (con `inspector_dex_dump` o `inspector_class_dump format:dex`), pero querés **leerlo con nombres resueltos**, no bytecode con índices. `inspector_decompile` corre un decompilador sobre ese `.dex` **en la PC** y te deja el código legible: `baksmali` (smali, resuelve todo, no crashea) o `jadx` (Java, best-effort). Y no hay que instalar nada: baksmali viaja dentro del APK del inspector y el CLI lo saca solo la primera vez.
+Ya bajaste un `.dex` de la memoria de la app (con `inspector_dex_dump` o `inspector_class_dump format:dex`), pero quieres **leerlo con nombres resueltos**, no bytecode con índices. `inspector_decompile` corre un decompilador sobre ese `.dex` **en la PC** y te deja el código legible: `baksmali` (smali, resuelve todo, no crashea) o `jadx` (Java, best-effort). Y no hay que instalar nada: baksmali viaja dentro del APK del inspector y el CLI lo saca solo la primera vez.
 
 ## Qué vamos a usar
 - `inspector_dex_dump` — baja el dex descifrado de memoria al PC ([referencia](../mcp/heap-java.md)).
@@ -2618,11 +2637,11 @@ Ya bajaste un `.dex` de la memoria de la app (con `inspector_dex_dump` o `inspec
 - `inspector_decompile` — corre `baksmali`/`jadx` sobre el `.dex` y escribe smali/Java resuelto ([referencia](../mcp/heap-java.md)).
 
 ## Preparación
-- App **habilitada** y un `.dex` ya bajado al PC (si no tenés uno, mirá [sacar el dex de memoria](dex-de-memoria.md)).
-- **No instalás nada para baksmali:** el fat-jar viaja bundleado en el APK del inspector y se auto-extrae a `~/.inspector/tools/` la primera vez (vía adb). jadx sí hay que instalarlo aparte si lo querés.
+- App **habilitada** y un `.dex` ya bajado al PC (si no tienes uno, mira [sacar el dex de memoria](dex-de-memoria.md)).
+- **No instalas nada para baksmali:** el fat-jar viaja bundleado en el APK del inspector y se auto-extrae a `~/.inspector/tools/` la primera vez (vía adb). jadx sí hay que instalarlo aparte si lo quieres.
 
 ## Paso 1 — Tener el `.dex`
-Si todavía no lo tenés, bajalo de memoria:
+Si todavía no lo tienes, bájalo de memoria:
 
 ```text
 inspector_dex_dump {"pkg":"com.example.app","outDir":"dumps"}
@@ -2632,23 +2651,23 @@ Queda en `dumps/dex-<dirección>.dex`.
 
 ## Paso 2 — baksmali → smali resuelto
 Le pedimos a Claude:
-> «Decompilá dumps/dex-22804e4.dex a smali.»
+> «Decompila dumps/dex-22804e4.dex a smali.»
 
 ```text
 inspector_decompile {"dex":"dumps/dex-22804e4.dex","outDir":"dumps/smali"}
 ```
 
-Devuelve `{outDir, tool:"baksmali", ok, files}`. En `dumps/smali/...` abrís los `.smali` con **nombres, strings e invokes resueltos** (p. ej. `const-string v0, "..."`), a diferencia del bytecode con índices crudos del `listing` de `class_dump`.
+Devuelve `{outDir, tool:"baksmali", ok, files}`. En `dumps/smali/...` abres los `.smali` con **nombres, strings e invokes resueltos** (p. ej. `const-string v0, "..."`), a diferencia del bytecode con índices crudos del `listing` de `class_dump`.
 
 ## Paso 3 — jadx → Java (opcional, best-effort)
 ```text
 inspector_decompile {"dex":"dumps/dex-22804e4.dex","outDir":"dumps/java","tool":"jadx"}
 ```
 
-jadx reconstruye Java (más legible) pero puede fallar o colgarse con ofuscación fuerte; por eso **baksmali/smali es el primario**. jadx no viene bundleado: instalalo y ponelo en PATH (o `INSPECTOR_JADX`).
+jadx reconstruye Java (más legible) pero puede fallar o colgarse con ofuscación fuerte; por eso **baksmali/smali es el primario**. jadx no viene bundleado: instálalo y ponlo en PATH (o `INSPECTOR_JADX`).
 
 ## La técnica (en general)
-El `.dex` trae su *constant pool* (strings, type/method/field ids). `baksmali` lo usa para resolver cada operando a su nombre → smali completo, y **nunca crashea** (es un desensamblador, no un decompilador). `jadx` va más allá (reconstruye Java) a costa de robustez. Como el fat-jar de baksmali viaja dentro del APK del inspector (construido de source) y el CLI lo extrae del app instalado, el decompile es **self-contained**: funciona offline apenas instalás el inspector, sin descargar ni compilar nada en runtime.
+El `.dex` trae su *constant pool* (strings, type/method/field ids). `baksmali` lo usa para resolver cada operando a su nombre → smali completo, y **nunca crashea** (es un desensamblador, no un decompilador). `jadx` va más allá (reconstruye Java) a costa de robustez. Como el fat-jar de baksmali viaja dentro del APK del inspector (construido de source) y el CLI lo extrae del app instalado, el decompile es **self-contained**: funciona offline apenas instalas el inspector, sin descargar ni compilar nada en runtime.
 
 ## Qué aprendimos
 - `inspector_decompile` convierte un `.dex` bajado en smali/Java **resuelto**, todo en la PC.
@@ -2656,14 +2675,14 @@ El `.dex` trae su *constant pool* (strings, type/method/field ids). `baksmali` l
 - Es el "escalón 2" de `dex_dump`/`class_dump`: de bytes a código que se lee.
 
 ## Consejos
-- Empezá por baksmali: el smali resuelto siempre sale.
+- Empieza por baksmali: el smali resuelto siempre sale.
 - Para UNA clase ofuscada en físico: `class_dump format:listing` da la forma al instante; para nombres resueltos, `dex_dump` del dex + `decompile`.
-- El `.dex` y el smali pueden traer secretos (claves, URLs): tratá la salida como sensible.
+- El `.dex` y el smali pueden traer secretos (claves, URLs): trata la salida como sensible.
 
 ## Errores típicos
-- «no encontré baksmali» → no hay dispositivo para auto-extraer ni jar en env/PATH → conectá el device (para que lo saque del APK) o apuntá `INSPECTOR_BAKSMALI` a un fat-jar.
-- jadx falla o se cuelga → ofuscación fuerte → usá baksmali (smali).
-- `... no es un .dex existente` → revisá la ruta relativa del `.dex` (sin `..`).
+- «no encontré baksmali» → no hay dispositivo para auto-extraer ni jar en env/PATH → conecta el device (para que lo saque del APK) o apunta `INSPECTOR_BAKSMALI` a un fat-jar.
+- jadx falla o se cuelga → ofuscación fuerte → usa baksmali (smali).
+- `... no es un .dex existente` → revisa la ruta relativa del `.dex` (sin `..`).
 
 ## Siguiente paso
 - [Sacar el dex descifrado de memoria](dex-de-memoria.md)
@@ -2820,7 +2839,7 @@ Respuesta (recortada):
 Aquí solo cae una de las cinco copias (`0x732197a0`); si viniera vacía, mueve la ventana según las direcciones del Paso 3.
 
 ## Paso 6 — Abrirlo con jadx (y arreglar el checksum si hace falta)
-Abre el `.dex` bajado con jadx, o pasalo por `inspector_decompile` (baksmali → smali resuelto que nunca crashea; o jadx → Java), que trae baksmali bundleado en el APK (nada que instalar). En el fixture el payload es un dex limpio y abre directo. En un packer real, a veces no:
+Abre el `.dex` bajado con jadx, o pásalo por `inspector_decompile` (baksmali → smali resuelto que nunca crashea; o jadx → Java), que trae baksmali bundleado en el APK (nada que instalar). En el fixture el payload es un dex limpio y abre directo. En un packer real, a veces no:
 
 - **Checksum inconsistente.** El dex en memoria puede traer el `checksum` (adler32) o la firma `sha1` del header sin cuadrar, porque el packer los toca o los deja a medias. `checksumOk: false` en la respuesta es la pista. jadx se queja del header; la solución es recalcular en este orden: primero la firma sha1 (bytes 12-31) sobre todo lo que va desde el byte 32 hasta el final, y después el adler32 (bytes 8-11) sobre todo lo que va desde el byte 12 hasta el final, que ya incluye la sha1 nueva.
 - **Blob multidex.** A veces el volcado es un trozo grande con varios dex pegados y un header que no concuerda con el tamaño (por ejemplo `class_defs_size` minúsculo en 17 MB). Se buscan todas las apariciones de la magia `dex\n035` (o `038`/`039`) dentro del archivo, se elige el dex que contiene las clases que te interesan y se recorta desde su offset hasta `file_size` de su propio header. Después se recalcula el checksum como arriba.
@@ -3192,7 +3211,7 @@ inspector tool permission '{"pkg":"com.lordmacu.fixture","permission":"intervene
 
 # Recetas
 
-Las recetas son how-tos en forma de entrada de blog: cada una resuelve un problema concreto paso a paso, con la pregunta que le harías a Claude, la herramienta del inspector que se llama por debajo y qué mirar en la respuesta. Sirven para aprender a usar App Inspector y las técnicas de análisis dinámico que hay detrás.
+Las recetas son how-tos en forma de entrada de blog: cada una resuelve un problema concreto paso a paso, con la pregunta que le harías a Claude, la herramienta del inspector que se llama por debajo y qué mirar en la respuesta. Sirven para aprender a usar Frodo y las técnicas de análisis dinámico que hay detrás.
 
 Todas usan la **app de prueba del repo** (`com.lordmacu.fixture`), para que cualquiera pueda reproducirlas tal cual. Y cada una termina con **«La técnica (en general)»**: el concepto reutilizable, para que lo apliques a tu propia app, aunque sea release y esté ofuscada.
 
@@ -3223,7 +3242,7 @@ Todas usan la **app de prueba del repo** (`com.lordmacu.fixture`), para que cual
 
 ## Uso previsto
 
-App Inspector es una herramienta de **análisis dinámico y depuración**. Estas recetas ilustran el flujo de inspección de comportamiento en tiempo de ejecución, con fines de investigación técnica y desarrollo de integraciones. Úsalas en dispositivos propios con apps instaladas legítimamente.
+Frodo es una herramienta de **análisis dinámico y depuración**. Estas recetas ilustran el flujo de inspección de comportamiento en tiempo de ejecución, con fines de investigación técnica y desarrollo de integraciones. Úsalas en dispositivos propios con apps instaladas legítimamente.
 
 
 
@@ -4255,7 +4274,7 @@ inspector tool inspector_native_hwbp_stop '{"pkg":"com.lordmacu.fixture","token"
 
 <small>Nivel: Intermedio · ⏱ ~15 min · Herramientas: `inspector_launch`, `inspector_find_value`, `inspector_trace`, `inspector_stop`</small>
 
-Hoy vamos a resolver una pregunta que aparece en casi cualquier análisis: «veo este token en pantalla (o en una request), ¿quién lo fabricó?». En una app release y ofuscada leer el código para averiguarlo es lento y a menudo imposible. Con App Inspector hacemos lo contrario: buscamos el valor mientras la app corre y el inspector nos dice qué método lo devolvió, por qué capas pasó y en qué respuesta de red llegó.
+Hoy vamos a resolver una pregunta que aparece en casi cualquier análisis: «veo este token en pantalla (o en una request), ¿quién lo fabricó?». En una app release y ofuscada leer el código para averiguarlo es lento y a menudo imposible. Con Frodo hacemos lo contrario: buscamos el valor mientras la app corre y el inspector nos dice qué método lo devolvió, por qué capas pasó y en qué respuesta de red llegó.
 
 Usaremos el escenario `analysis` de la app de prueba, que mueve dos valores conocidos: uno que nace en un método (`fx-origen-7731`) y otro que llega por HTTPS (`fx-red-5521`).
 
@@ -5767,12 +5786,12 @@ inspector tool inspector_state '{"pkg":"com.lordmacu.fixture","action":"unwatch"
 
 <small>Nivel: Avanzado · ⏱ ~5 min · Herramientas: `inspector_class_dump`, `inspector_classes`, `inspector_dex_dump`</small>
 
-A veces no querés el dex entero: querés **una** clase concreta —a menudo ofuscada, o cargada desde un dex descifrado en runtime— para leer qué hace sin navegar todo. `inspector_class_dump` la baja al PC **por nombre**, aunque no exista como archivo en el APK. Tiene dos formatos, y cuál sirve depende de **dónde** corre la app.
+A veces no quieres el dex entero: quieres **una** clase concreta —a menudo ofuscada, o cargada desde un dex descifrado en runtime— para leer qué hace sin navegar todo. `inspector_class_dump` la baja al PC **por nombre**, aunque no exista como archivo en el APK. Tiene dos formatos, y cuál sirve depende de **dónde** corre la app.
 
 ## Qué vamos a usar
 - `inspector_class_dump` — baja UNA clase cargada por nombre; `format:"dex"` (representación dex, para jadx) o `format:"listing"` (texto legible por `GetBytecodes`) ([referencia](../mcp/heap-java.md)).
 - `inspector_classes` — lista clases cargadas sin bajar nada, para confirmar que la clase está viva y su nombre exacto ([referencia](../mcp/heap-java.md)).
-- `inspector_dex_dump` — baja el dex entero (cuando querés nombres resueltos en un físico) ([referencia](../mcp/heap-java.md)).
+- `inspector_dex_dump` — baja el dex entero (cuando quieres nombres resueltos en un físico) ([referencia](../mcp/heap-java.md)).
 
 ## Los dos formatos (y dónde funciona cada uno)
 
@@ -5781,14 +5800,14 @@ A veces no querés el dex entero: querés **una** clase concreta —a menudo ofu
 | `dex` (por defecto) | La **representación DEX** de la clase (vía JVMTI `RetransformClasses`) | jadx / baksmali | **No** — exige un runtime *debuggable*; en un ROM de producción el JVMTI del attach (`kArtTiVersion`) no concede `can_retransform_classes` y responde error de capacidad |
 | `listing` | Un **`.txt` legible** (vía JVMTI `GetBytecodes`): estructura + bytecode dalvik desensamblado por método | Un editor de texto | **Sí** — sólo usa `GetBytecodes` + reflexión, que sí se conceden |
 
-Regla rápida: **en emulador o ROM debuggable** usá `format:"dex"` y abrilo en jadx (lo más legible). **En un teléfono físico normal** usá `format:"listing"` (es lo único que sale).
+Regla rápida: **en emulador o ROM debuggable** usa `format:"dex"` y ábrelo en jadx (lo más legible). **En un teléfono físico normal** usa `format:"listing"` (es lo único que sale).
 
 ## Preparación
 - App instalada y **habilitada** en App Inspector. `inspector_class_dump` es sólo lectura: no pide «Permitir llamar» ni «Permitir intervenir».
-- La clase tiene que estar **ya cargada**. Si viene de un dex en memoria o de una pantalla concreta, primero hacé que la app ejecute ese código (navegá a esa parte, o dispará el escenario que la carga).
+- La clase tiene que estar **ya cargada**. Si viene de un dex en memoria o de una pantalla concreta, primero haz que la app ejecute ese código (navega a esa parte, o dispara el escenario que la carga).
 
 ## Paso 1 — Confirmar que la clase está viva
-Antes de volcar, comprobá que está cargada (y de paso su nombre exacto si es ofuscada).
+Antes de volcar, comprueba que está cargada (y de paso su nombre exacto si es ofuscada).
 
 > «¿Hay una clase cargada que contenga "Marker" en el nombre?»
 
@@ -5797,15 +5816,15 @@ inspector_classes {"pkg":"com.lordmacu.fixture","nameContains":"Marker"}
 ```
 
 ## Paso 2a — `format:"dex"` (emulador / debuggable)
-> «Volcá la clase com.foo.Bar a dex-out.»
+> «Vuelca la clase com.foo.Bar a dex-out.»
 
 ```text
 inspector_class_dump {"pkg":"com.foo","class":"com.foo.Bar","outDir":"dex-out"}
 ```
-Devuelve `{path, total, sha256}` y guarda `dex-out/Bar.dex`. Abrilo en jadx. En un físico de producción esto responde `JVMTI no concede retransformar clases: reinicia la app…` — ahí usá `listing` (Paso 2b).
+Devuelve `{path, total, sha256}` y guarda `dex-out/Bar.dex`. Ábrelo en jadx. En un físico de producción esto responde `JVMTI no concede retransformar clases: reinicia la app…` — ahí usa `listing` (Paso 2b).
 
 ## Paso 2b — `format:"listing"` (funciona en el físico)
-> «Volcá com.lordmacu.fixture.MainActivity como listing a classdump-out.»
+> «Vuelca com.lordmacu.fixture.MainActivity como listing a classdump-out.»
 
 ```text
 inspector_class_dump {"pkg":"com.lordmacu.fixture","class":"com.lordmacu.fixture.MainActivity","format":"listing","outDir":"classdump-out"}
@@ -5826,13 +5845,13 @@ class com.lordmacu.fixture.MainActivity extends android.app.Activity  [public fi
 
 La **cabecera** te da super, interfaces y modificadores; los **campos** con tipo; cada **método** con su firma y el **bytecode dalvik** (`offset: mnemónico bytes-crudos`). Ves el flujo (invokes, saltos `if-*`/`goto`, `monitor-enter`, `sget`…), suficiente para entender un método y decidir dónde poner un breakpoint o a qué llamar. Límite: sin *constant pool* (no se concede en físico), los operandos de `const-string`/`invoke-*`/`iget` salen como **índice crudo**, no como el nombre.
 
-## Si querés nombres resueltos o Java decompilado
+## Si quieres nombres resueltos o Java decompilado
 El `listing` te da la forma, no los nombres. Para resolverlos:
 - **Emulador / debuggable:** `format:"dex"` + jadx ya decompila a Java con todo resuelto.
-- **Físico, clase de un dex en memoria:** bajá el **dex entero** con [`inspector_dex_dump`](dex-de-memoria.md) (que rescata incluso dex de `InMemoryDexClassLoader` liberados) y pasalo por `inspector_decompile` (baksmali → smali resuelto; jadx → Java) — ahí los índices se resuelven a nombres. `inspector_decompile` trae baksmali bundleado en el APK, así que no hay que instalar nada.
+- **Físico, clase de un dex en memoria:** baja el **dex entero** con [`inspector_dex_dump`](dex-de-memoria.md) (que rescata incluso dex de `InMemoryDexClassLoader` liberados) y pásalo por `inspector_decompile` (baksmali → smali resuelto; jadx → Java) — ahí los índices se resuelven a nombres. `inspector_decompile` trae baksmali bundleado en el APK, así que no hay que instalar nada.
 
 ## La técnica (en general)
-El motor sólo ejecuta código que ART ya cargó como `Class`. `inspector_class_dump` aprovecha eso: resuelve la clase viva por nombre (vía el classloader de la app, así ve dex hijos descifrados) y la serializa con JVMTI. En un runtime *debuggable* puede **retransformar** y entregar el dex de la clase (nombres resueltos al abrir en jadx). En un físico de producción ese permiso no existe, pero **sí** el de leer bytecode por método (`GetBytecodes`), con lo que se arma un listado legible de estructura + instrucciones. La diferencia es sólo cuánto se resuelve: la forma la tenés siempre; los nombres, sólo con dex (emulador) o bajando el dex entero y resolviéndolo en la PC.
+El motor sólo ejecuta código que ART ya cargó como `Class`. `inspector_class_dump` aprovecha eso: resuelve la clase viva por nombre (vía el classloader de la app, así ve dex hijos descifrados) y la serializa con JVMTI. En un runtime *debuggable* puede **retransformar** y entregar el dex de la clase (nombres resueltos al abrir en jadx). En un físico de producción ese permiso no existe, pero **sí** el de leer bytecode por método (`GetBytecodes`), con lo que se arma un listado legible de estructura + instrucciones. La diferencia es sólo cuánto se resuelve: la forma la tienes siempre; los nombres, sólo con dex (emulador) o bajando el dex entero y resolviéndolo en la PC.
 
 ## Qué aprendimos
 - `inspector_class_dump` da **una** clase por nombre, sin bajar el dex entero.
@@ -5842,15 +5861,15 @@ El motor sólo ejecuta código que ART ya cargó como `Class`. `inspector_class_
 
 ## Consejos
 - Primero `inspector_classes` para confirmar que la clase está cargada y copiar su nombre exacto (ofuscado incluido).
-- Elegí el formato por el entorno: emulador → `dex`; teléfono físico → `listing`.
-- Tratá el volcado como sensible: una clase puede traer claves, URLs o tokens.
-- Si necesitás varias clases, quizás te conviene el dex entero (`inspector_dex_dump`) y abrirlo una vez en jadx.
+- Elige el formato por el entorno: emulador → `dex`; teléfono físico → `listing`.
+- Trata el volcado como sensible: una clase puede traer claves, URLs o tokens.
+- Si necesitas varias clases, quizás te conviene el dex entero (`inspector_dex_dump`) y abrirlo una vez en jadx.
 
 ## Errores típicos
-- `la clase no está cargada` → todavía no se ejecutó ese código → navegá/dispará la parte que la carga y reintentá.
-- `firma de clase ambigua` → hay varias clases con ese nombre en distintos classloaders → afiná el nombre.
-- `JVMTI no concede retransformar clases` (con `format:"dex"` en físico) → usá `format:"listing"`.
-- `ya existe <archivo>` → no pisa archivos → cambiá `outDir` o borralo.
+- `la clase no está cargada` → todavía no se ejecutó ese código → navega/dispara la parte que la carga y reintenta.
+- `firma de clase ambigua` → hay varias clases con ese nombre en distintos classloaders → afina el nombre.
+- `JVMTI no concede retransformar clases` (con `format:"dex"` en físico) → usa `format:"listing"`.
+- `ya existe <archivo>` → no pisa archivos → cambia `outDir` o bórralo.
 
 ## Siguiente paso
 - [Sacar el dex descifrado de memoria](dex-de-memoria.md)
@@ -6622,7 +6641,7 @@ Devuelve `{path, total, sha256}` sin los bytes.
 
 ## `inspector_decompile` — Decompilar un .dex ya bajado
 
-Para qué sirve: corre `baksmali` (smali con nombres resueltos, no crashea) o `jadx` (Java, best-effort) sobre un `.dex` que ya está en el PC (el de `inspector_dex_dump` o `inspector_class_dump` con `format: dex`) y deja la salida en `outDir`. No toca el dispositivo. La herramienta se busca en `INSPECTOR_BAKSMALI` / `INSPECTOR_JADX` (un `.jar` se ejecuta con `java -jar`) o en `PATH`; si falta, error: «no encontré baksmali: instalalo y ponelo en PATH, o apuntá INSPECTOR_BAKSMALI al .jar». Si no hay baksmali en env/PATH/caché, se auto-extrae el fat-jar bundleado del APK del inspector instalado (vía adb) la primera vez.
+Para qué sirve: corre `baksmali` (smali con nombres resueltos, no crashea) o `jadx` (Java, best-effort) sobre un `.dex` que ya está en el PC (el de `inspector_dex_dump` o `inspector_class_dump` con `format: dex`) y deja la salida en `outDir`. No toca el dispositivo. La herramienta se busca en `INSPECTOR_BAKSMALI` / `INSPECTOR_JADX` (un `.jar` se ejecuta con `java -jar`) o en `PATH`; si falta, error: «no encontré baksmali: instálalo y ponlo en PATH, o apunta INSPECTOR_BAKSMALI al .jar». Si no hay baksmali en env/PATH/caché, se auto-extrae el fat-jar bundleado del APK del inspector instalado (vía adb) la primera vez.
 
 | | |
 |---|---|
@@ -6645,7 +6664,7 @@ Para qué sirve: corre `baksmali` (smali con nombres resueltos, no crashea) o `j
 
 Devuelve `{outDir, tool, ok, files}`. Timeout de 120 s; si la herramienta sale con error, se devuelve su stderr recortado.
 
-**baksmali viene bundleado:** el fat-jar ejecutable de baksmali (construido de source) viaja como asset del APK del inspector; por eso el auto-extract funciona offline y sin instalar nada tras instalar la app. Para actualizarlo/reconstruirlo: cloná `github.com/google/smali`, corré `./gradlew :baksmali:fatJar`, copiá el `baksmali-*-fat.jar` resultante a `app/src/main/assets/` y recompilá el APK. jadx NO viene bundleado (es más pesado): para `tool: jadx` instalalo y ponelo en PATH o apuntá `INSPECTOR_JADX`.
+**baksmali viene bundleado:** el fat-jar ejecutable de baksmali (construido de source) viaja como asset del APK del inspector; por eso el auto-extract funciona offline y sin instalar nada tras instalar la app. Para actualizarlo/reconstruirlo: clona `github.com/google/smali`, corre `./gradlew :baksmali:fatJar`, copia el `baksmali-*-fat.jar` resultante a `app/src/main/assets/` y recompila el APK. jadx NO viene bundleado (es más pesado): para `tool: jadx` instálalo y ponlo en PATH o apunta `INSPECTOR_JADX`.
 
 ---
 
@@ -8783,7 +8802,7 @@ Para qué sirve: tener de un vistazo qué pasó en una sesión: hilos, red y exc
 
 ## `inspector_panel` — Panel web
 
-Para qué sirve: abrir (o consultar) el panel web de App Inspector, una página en el navegador para mirar y operar a mano lo mismo que hace el MCP (traza, eventos, red, excepciones, heap, objeto, estado…).
+Para qué sirve: abrir (o consultar) el panel web de Frodo, una página en el navegador para mirar y operar a mano lo mismo que hace el MCP (traza, eventos, red, excepciones, heap, objeto, estado…).
 
 | | |
 |---|---|
@@ -12966,7 +12985,7 @@ Devuelve `{columns, rows, rowCount, truncated}`; `truncated:true` si había más
 
 # Referencia del CLI
 
-App Inspector trae **dos CLIs** para la PC. Hacen casi lo mismo que el [MCP](../mcp/index.md), pero desde la terminal.
+Frodo trae **dos CLIs** para la PC. Hacen casi lo mismo que el [MCP](../mcp/index.md), pero desde la terminal.
 
 | | `ctl` | `inspector` (Node) |
 |---|---|---|
@@ -13854,7 +13873,7 @@ node tools/inspector-cli/bin/inspector.js class-dump com.example.app com.foo.Bar
 Sale `{path, total, sha256}`. Con `listing`, los operandos (`const-string`, `invoke`, `field`) salen como índice crudo (sin constant pool).
 
 ### Notas y límites
-- `format: dex` en un físico de producción responde error de capacidad (JVMTI `kArtTiVersion` no concede `RetransformClasses`): usá `listing`.
+- `format: dex` en un físico de producción responde error de capacidad (JVMTI `kArtTiVersion` no concede `RetransformClasses`): usa `listing`.
 - La clase tiene que estar cargada; si no, error.
 - No pisa archivos existentes.
 
@@ -13888,7 +13907,7 @@ Sale `{outDir, tool, ok, files}`.
 
 ### Notas y límites
 - Si no encuentra la herramienta en env/PATH/caché ni puede auto-extraerla del APK: error con instrucciones para instalar baksmali/jadx.
-- baksmali viene **bundleado** en el APK del inspector (construido de source) y se auto-extrae a `~/.inspector/tools/` la primera vez: por eso anda offline sin instalar nada. Reconstruir/actualizar: cloná `github.com/google/smali`, `./gradlew :baksmali:fatJar`, copiá el fat-jar a `app/src/main/assets/` y recompilá. jadx no viene bundleado.
+- baksmali viene **bundleado** en el APK del inspector (construido de source) y se auto-extrae a `~/.inspector/tools/` la primera vez: por eso anda offline sin instalar nada. Reconstruir/actualizar: clona `github.com/google/smali`, `./gradlew :baksmali:fatJar`, copia el fat-jar a `app/src/main/assets/` y recompila. jadx no viene bundleado.
 - Timeout de 120 s.
 
 ---
@@ -14396,7 +14415,7 @@ Escribe `Panel del Inspector: http://127.0.0.1:<puerto>  (serial …)` y se qued
 
 # Cómo funciona por dentro
 
-Esta guía explica qué piezas intervienen cuando inspeccionas una app Android con App Inspector, cómo se hablan entre sí y qué significan conceptos que verás en las respuestas del MCP: sesión, protocolo, recortes y handles. Está pensada para quien quiere entender qué pasa debajo, no solo qué herramienta llamar.
+Esta guía explica qué piezas intervienen cuando inspeccionas una app Android con Frodo, cómo se hablan entre sí y qué significan conceptos que verás en las respuestas del MCP: sesión, protocolo, recortes y handles. Está pensada para quien quiere entender qué pasa debajo, no solo qué herramienta llamar.
 
 ## Las piezas
 
@@ -14849,7 +14868,7 @@ Lista alfabética de los términos que aparecen en el sitio, con una definición
 ## A
 
 **Agente JVMTI**
-:   Biblioteca nativa (C/C++) que se carga dentro de la app objetivo y la observa usando JVMTI, la interfaz de herramientas de ART. Es lo que permite ver métodos, heap y red sin modificar ni re-firmar el APK. Se carga al arrancar la app o se adjunta a un proceso ya vivo (*late-attach*). Ver [Qué es App Inspector](../que-es.md).
+:   Biblioteca nativa (C/C++) que se carga dentro de la app objetivo y la observa usando JVMTI, la interfaz de herramientas de ART. Es lo que permite ver métodos, heap y red sin modificar ni re-firmar el APK. Se carga al arrancar la app o se adjunta a un proceso ya vivo (*late-attach*). Ver [Qué es Frodo](../que-es.md).
 
 **Anti-tamper**
 :   Código de una app que, al arrancar o periódicamente, busca señales de que alguien la inspecciona (módulos cargados, `/proc/self/maps`, `TracerPid`, modificaciones del código) y reacciona: se cuelga en el splash o aborta. Es la razón de ser del *late-attach* y de los breakpoints de hardware sin agente. Ver [Entrar a una app con anti-tamper](../recetas/anti-tamper-late.md).
@@ -14956,7 +14975,7 @@ Lista alfabética de los términos que aparecen en el sitio, con una definición
 - [Referencia del MCP](../mcp/index.md)
 - [Referencia del CLI](../cli/index.md)
 - [Recetas](../recetas/index.md)
-- [Qué es App Inspector](../que-es.md)
+- [Qué es Frodo](../que-es.md)
 
 
 
@@ -15085,7 +15104,7 @@ Con `--read-only`, las acciones que modifican (por ejemplo deshacer intervencion
 
 # Para desarrolladores del inspector
 
-Esta guía es para quien quiere **compilar y contribuir al propio App Inspector** (su código, sus pruebas o este sitio), no para quien inspecciona una app objetivo. Si solo quieres usarlo, empieza por [Instalar la app](../instalar-app.md) y [Instalar el MCP](../instalar-mcp.md). Para entender cómo se hablan las piezas, lee [Cómo funciona por dentro](como-funciona.md).
+Esta guía es para quien quiere **compilar y contribuir al propio Frodo** (su código, sus pruebas o este sitio), no para quien inspecciona una app objetivo. Si solo quieres usarlo, empieza por [Instalar la app](../instalar-app.md) y [Instalar el MCP](../instalar-mcp.md). Para entender cómo se hablan las piezas, lee [Cómo funciona por dentro](como-funciona.md).
 
 ## Estructura del repo
 
@@ -15363,7 +15382,7 @@ Tramas doradas (`memwire_test` y `WireDecoderTest`):
 
 **Cola de dueños (opcional, sin subir la versión)**: un `HEAP_OBJECT` de objeto (no arreglo, no estáticos, no extracto de texto) puede terminar con `u16 k`, `str clase × k` (firmas distintas) y `u16 índice × n` (una por campo, en orden): la clase que **declara** cada campo, necesaria porque el mapping de R8 lista un campo renombrado solo bajo su clase declarante. Un Inspector viejo ignora los bytes de sobra; un agente viejo no la manda y el Inspector traduce contra la clase real (`HeapField.owner = null`). Las copias de `capture` (`CopyCodec`) aún no la llevan.
 
-**Handles e índices**: un `HEAP_OBJECT` de objeto lista los campos de instancia de la clase real hacia arriba (cada clase en el orden de `GetClassFields`, sin estáticos, tope 512 desde `desde`); un arreglo, una página de 100 elementos desde `desde` (`"[i]"`). `OBJ_OPEN.índice` es la posición en esa lista. Los handles de objeto que vio un cliente se borran cuando se va (antes de atender el primer pedido del cliente siguiente); un objeto que ya tenía handle lo conserva. Tope: 100 000 handles por conexión, sin LRU; al llegar, todo lo que etiquetaría objetos nuevos contesta 5 con "tope de 100 000 handles en esta conexión: cerrá y volvé a abrir la sesión". Un objeto con más de 512 campos desde `desde` (o que no cabe en la trama) cierra con `REPLY_STATUS` 5. `HEAP_REFS.vía` de un campo se resuelve con la numeración de `FollowReferences` (spec de JVMTI); si no se puede, `"campo #n"`.
+**Handles e índices**: un `HEAP_OBJECT` de objeto lista los campos de instancia de la clase real hacia arriba (cada clase en el orden de `GetClassFields`, sin estáticos, tope 512 desde `desde`); un arreglo, una página de 100 elementos desde `desde` (`"[i]"`). `OBJ_OPEN.índice` es la posición en esa lista. Los handles de objeto que vio un cliente se borran cuando se va (antes de atender el primer pedido del cliente siguiente); un objeto que ya tenía handle lo conserva. Tope: 100 000 handles por conexión, sin LRU; al llegar, todo lo que etiquetaría objetos nuevos contesta 5 con "tope de 100 000 handles en esta conexión: cierra y vuelve a abrir la sesión". Un objeto con más de 512 campos desde `desde` (o que no cabe en la trama) cierra con `REPLY_STATUS` 5. `HEAP_REFS.vía` de un campo se resuelve con la numeración de `FollowReferences` (spec de JVMTI); si no se puede, `"campo #n"`.
 
 !!! warning "Efecto lateral"
     El `hash` de cada `HEAP_OBJECT`/`HEAP_REFS` sale de `GetObjectHashCode`, que **instala** el hash de identidad del objeto si todavía no lo tenía (en ART puede inflar el lock word de un objeto bloqueado a un monitor). No cambia el comportamiento de la app, pero es lo único que la consulta escribe en un objeto además de su tag de JVMTI.
@@ -15876,7 +15895,7 @@ tools/ctl.ps1 app-launch com.example.app --native-tls --memcap libejemplo.so
 
 # Solución de problemas y límites
 
-Esta página reúne en un solo lugar los problemas más comunes al usar App Inspector y sus límites reales, con la forma **síntoma → causa → solución**. Está pensada para quien ya instaló la app y el MCP ([instalar la app](../instalar-app.md), [instalar el MCP](../instalar-mcp.md)) y se topa con una respuesta vacía, un error o algo que "no hace nada". Los mensajes entre comillas están tal como salen del código o de los manuales del repo.
+Esta página reúne en un solo lugar los problemas más comunes al usar Frodo y sus límites reales, con la forma **síntoma → causa → solución**. Está pensada para quien ya instaló la app y el MCP ([instalar la app](../instalar-app.md), [instalar el MCP](../instalar-mcp.md)) y se topa con una respuesta vacía, un error o algo que "no hace nada". Los mensajes entre comillas están tal como salen del código o de los manuales del repo.
 
 !!! tip "Primer gesto"
     Ante cualquier duda llama `inspector_help` sin argumentos: devuelve el índice completo (flujo, todas las herramientas y los temas). `inspector_help estado` muestra la situación actual del Inspector (dispositivo, solo lectura, apps y permisos).
@@ -15998,7 +16017,7 @@ Cada sesión del MCP habla con **un solo dispositivo a la vez**. `inspector_devi
 
 # Desplegar en un teléfono físico
 
-En un emulador casi todo funciona de fábrica (SELinux va en *Permissive*). En un teléfono real rooteado con Magisk aparecen pasos extra: SELinux en *Enforcing*, un servicio de accesibilidad que se apaga al reinstalar, apps con anti-tamper. Esta guía es un runbook general para dejar App Inspector funcionando en **cualquier** teléfono con Magisk y para diagnosticar los fallos típicos.
+En un emulador casi todo funciona de fábrica (SELinux va en *Permissive*). En un teléfono real rooteado con Magisk aparecen pasos extra: SELinux en *Enforcing*, un servicio de accesibilidad que se apaga al reinstalar, apps con anti-tamper. Esta guía es un runbook general para dejar Frodo funcionando en **cualquier** teléfono con Magisk y para diagnosticar los fallos típicos.
 
 En los ejemplos, `SERIAL` es el serial de tu dispositivo (`adb devices`) y `com.example.app` la app que quieres inspeccionar.
 

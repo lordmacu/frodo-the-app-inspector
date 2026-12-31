@@ -1,6 +1,6 @@
 # For Inspector developers
 
-This guide is for anyone who wants to **build and contribute to App Inspector itself** (its code, its tests or this site), not for someone inspecting a target app. If you just want to use it, start with [Installing the app](../instalar-app.md) and [Installing the MCP](../instalar-mcp.md). To understand how the pieces talk to each other, read [How it works inside](como-funciona.md).
+This guide is for anyone who wants to **build and contribute to Frodo itself** (its code, its tests or this site), not for someone inspecting a target app. If you just want to use it, start with [Installing the app](../instalar-app.md) and [Installing the MCP](../instalar-mcp.md). To understand how the pieces talk to each other, read [How it works inside](como-funciona.md).
 
 ## Repo structure
 

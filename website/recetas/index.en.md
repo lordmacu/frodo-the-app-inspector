@@ -1,6 +1,6 @@
 # Recipes
 
-The recipes are how-tos in the form of a blog post: each one solves a concrete problem step by step, with the question you'd ask Claude, the inspector tool that gets called under the hood and what to look for in the response. They're meant to teach you how to use App Inspector and the dynamic-analysis techniques behind it.
+The recipes are how-tos in the form of a blog post: each one solves a concrete problem step by step, with the question you'd ask Claude, the inspector tool that gets called under the hood and what to look for in the response. They're meant to teach you how to use Frodo and the dynamic-analysis techniques behind it.
 
 All of them use the **repo's test app** (`com.lordmacu.fixture`), so anyone can reproduce them exactly as written. And each one ends with **"The technique (in general)"**: the reusable concept, so you can apply it to your own app, even if it's release and obfuscated.
 
@@ -31,4 +31,4 @@ All of them use the **repo's test app** (`com.lordmacu.fixture`), so anyone can 
 
 ## Intended use
 
-App Inspector is a tool for **dynamic analysis and debugging**. These recipes illustrate the workflow of inspecting runtime behavior, for the purposes of technical research and integration development. Use them on your own devices with legitimately installed apps.
+Frodo is a tool for **dynamic analysis and debugging**. These recipes illustrate the workflow of inspecting runtime behavior, for the purposes of technical research and integration development. Use them on your own devices with legitimately installed apps.

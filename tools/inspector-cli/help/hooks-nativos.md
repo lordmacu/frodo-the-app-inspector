@@ -199,7 +199,7 @@ Si el `.so` está en **memoria anónima** (sin módulo con nombre), localiza `SS
 
 ### Recipe: live P2P / UDP (`sendto` + `recvfrom`) con el peer de cada paquete
 
-Un stream P2P puro va por **UDP** (`sendto` sale, `recvfrom` entra); el *con quién* está en el `sockaddr` que esas llamadas llevan como argumento. ABI arm64: `sendto(fd, buf, len, flags, dest, addrlen)` → `x0`=fd, `x1`=buf, `x2`=len, `x4`=dest (lleno a la **entrada**); `recvfrom(fd, buf, len, flags, src, addrlen)` → `x0`=fd, `x1`=buf, `x4`=src y largo = `ret` (todo lleno **al retornar** → token `ret`, solo `--hw`). Volcá el `sockaddr` con `x4:28` (cubre `sockaddr_in` 16 B y `sockaddr_in6` 28 B).
+Un stream P2P puro va por **UDP** (`sendto` sale, `recvfrom` entra); el *con quién* está en el `sockaddr` que esas llamadas llevan como argumento. ABI arm64: `sendto(fd, buf, len, flags, dest, addrlen)` → `x0`=fd, `x1`=buf, `x2`=len, `x4`=dest (lleno a la **entrada**); `recvfrom(fd, buf, len, flags, src, addrlen)` → `x0`=fd, `x1`=buf, `x4`=src y largo = `ret` (todo lleno **al retornar** → token `ret`, solo `--hw`). Vuelca el `sockaddr` con `x4:28` (cubre `sockaddr_in` 16 B y `sockaddr_in6` 28 B).
 
 ```
 inspector_native_hook({ pkg, action:"set", module:"libc.so", pattern:"sendto",   hw:true, dump:"x0,x1:1024,x2,x4:28" })

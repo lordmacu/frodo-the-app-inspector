@@ -86,8 +86,8 @@ export async function decompile({ dex, outDir, tool = 'baksmali' }, env = proces
     if (s && await extractBundledTool(s, tool, cacheDir)) resolved = resolveTool(tool, env, which, cacheDir);
   }
   if (!resolved.kind) throw new InspectorError(tool === 'baksmali'
-    ? 'no encontré baksmali. Bajá el fat-jar EJECUTABLE (p. ej. baksmali-2.5.2.jar de las releases de smali) y apuntá INSPECTOR_BAKSMALI a ese .jar, o poné `baksmali` en PATH. OJO: el artefacto de Maven Central org.smali:baksmali es la LIBRERÍA, no es ejecutable con `java -jar`.'
-    : 'no encontré jadx: bajá jadx (https://github.com/skylot/jadx/releases) y poné `jadx` en PATH, o apuntá INSPECTOR_JADX al binario.', 2);
+    ? 'no encontré baksmali. Descarga el fat-jar EJECUTABLE (p. ej. baksmali-2.5.2.jar de las releases de smali) y apunta INSPECTOR_BAKSMALI a ese .jar, o pon `baksmali` en PATH. OJO: el artefacto de Maven Central org.smali:baksmali es la LIBRERÍA, no es ejecutable con `java -jar`.'
+    : 'no encontré jadx: descarga jadx (https://github.com/skylot/jadx/releases) y pon `jadx` en PATH, o apunta INSPECTOR_JADX al binario.', 2);
   const { cmd, args } = decompileCmd(tool, resolved, dexPath, outAbs, which);
   await mkdir(outAbs, { recursive: true });
   const err = await new Promise((resolve, reject) => {

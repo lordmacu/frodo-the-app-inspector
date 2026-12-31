@@ -1,6 +1,6 @@
 # How it works under the hood
 
-This guide explains which pieces take part when you inspect an Android app with App Inspector, how they talk to each other, and what the concepts you will see in MCP responses mean: session, protocol, truncation and handles. It is written for people who want to understand what happens underneath, not just which tool to call.
+This guide explains which pieces take part when you inspect an Android app with Frodo, how they talk to each other, and what the concepts you will see in MCP responses mean: session, protocol, truncation and handles. It is written for people who want to understand what happens underneath, not just which tool to call.
 
 ## The pieces
 

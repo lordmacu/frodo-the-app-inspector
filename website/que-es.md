@@ -1,10 +1,27 @@
-# Qué es App Inspector
+# Qué es Frodo
 
-App Inspector es una herramienta de **análisis dinámico de apps Android** en un dispositivo con **root**. Observa una app mientras se ejecuta (métodos y datos, red, pantalla, heap, memoria nativa), aunque sea una build *release* y esté ofuscada, y **no modifica ni re-firma el APK**. Con permiso explícito también puede llamar métodos y cambiar valores o respuestas de red.
+Frodo es una herramienta de **análisis dinámico de apps Android** en un dispositivo con **root**. Observa una app mientras se ejecuta (métodos y datos, red, pantalla, heap, memoria nativa), aunque sea una build *release* y esté ofuscada, y **no modifica ni re-firma el APK**. Con permiso explícito también puede llamar métodos y cambiar valores o respuestas de red.
 
 Se maneja desde **Claude** mediante un servidor **MCP** ([referencia](mcp/index.md)), desde la PC con un **CLI** ([referencia](cli/index.md)) o en el propio teléfono con la **burbuja** flotante.
 
 **Para quién es:** quien depura su propia app en producción, quien investiga cómo se comporta una app o un protocolo, y QA.
+
+## Por qué Frodo
+
+A Mordor no se entra derribando la puerta. Una app en producción es una tierra cerrada: está compilada, muchas veces ofuscada, y cifra lo que habla. El agente de este proyecto hace lo que hizo Frodo: entra sin romper nada, mira desde dentro y vuelve para contarlo.
+
+| Pieza | Quién es | Qué hace |
+|---|---|---|
+| Agente JVMTI | **Frodo** | Entra en la app y observa desde dentro de su proceso. |
+| Daemon root `inspectord` | **Sam** | Lleva a Frodo hasta allí: lanza la app y carga el agente. |
+| Claude u otro agente IA, por MCP | **Gandalf** | Hace las preguntas y elige el próximo paso. |
+| Root | **El Anillo** | Da el poder para hacer el viaje. Conviene usarlo con cuidado. |
+| La app que inspeccionas | **Mordor** | El territorio cerrado que quieres entender. |
+
+El nombre también es un guiño a Frida, pero no hay parentesco: Frodo no es un fork ni un módulo suyo.
+
+!!! note "Antes se llamaba App Inspector"
+    La app del teléfono, su servicio de accesibilidad, el servidor MCP (`app-inspector`) y los comandos conservan ese nombre. Cuando esta documentación dice «App Inspector», habla de lo que verás escrito en la pantalla del teléfono.
 
 ## Cómo encaja
 
@@ -12,7 +29,7 @@ Se maneja desde **Claude** mediante un servidor **MCP** ([referencia](mcp/index.
 Agente JVMTI (dentro de la app objetivo)
       |   socket local
       v
-App Inspector + daemon root (en el teléfono)
+App del teléfono + daemon root
       |   adb
       v
 CLI / servidor MCP (en la PC)
@@ -22,7 +39,7 @@ Claude
 ```
 
 - **Agente JVMTI** (C/C++): se carga en la app objetivo y la observa.
-- **App Inspector** (Kotlin) y **daemon root** `inspectord`: guardan las sesiones, lanzan las apps con el agente y atienden las consultas.
+- **App del teléfono** (Kotlin) y **daemon root** `inspectord`: guardan las sesiones, lanzan las apps con el agente y atienden las consultas.
 - **CLI y servidor MCP** (Node, en la PC): exponen las herramientas `inspector_*`.
 
 Para instalarlo: [instalar la app](instalar-app.md) y [instalar el MCP](instalar-mcp.md).
@@ -40,7 +57,7 @@ Para instalarlo: [instalar la app](instalar-app.md) y [instalar el MCP](instalar
 
 ## Comparación
 
-| | App Inspector | Frida / Objection | Xposed / LSPosed | Proxy MITM | jadx (estático) | Depurador de Android Studio |
+| | Frodo | Frida / Objection | Xposed / LSPosed | Proxy MITM | jadx (estático) | Depurador de Android Studio |
 |---|---|---|---|---|---|---|
 | ¿Necesita root? | ✅ Sí, siempre | ⚠️ frida-server sí; el gadget no, pero reempaqueta | ✅ Sí | ❌ No (la CA en Android 7+ suele exigir root o modificar la app) | ❌ No | ⚠️ No, si la app es depurable |
 | ¿Modifica el APK? | ❌ No | ⚠️ Solo con el gadget | ❌ No | ⚠️ A veces, para confiar en la CA | ❌ No | ❌ No |
@@ -59,15 +76,15 @@ Para instalarlo: [instalar la app](instalar-app.md) y [instalar el MCP](instalar
 
 ## Cuándo usar cada una
 
-App Inspector no reemplaza a todas las demás:
+Frodo no reemplaza a todas las demás:
 
-- **jadx + App Inspector:** jadx para leer el código, App Inspector para verlo ejecutarse con datos reales.
+- **jadx + Frodo:** jadx para leer el código, Frodo para verlo ejecutarse con datos reales.
 - **Frida:** si necesitas iOS, escritorio o scripts muy a medida.
 - **Proxy MITM:** si solo necesitas el tráfico y la app no hace pinning.
 - **Android Studio:** para tu propia app depurable.
 
 !!! tip "Combínalas"
-    Son complementarias: lo que lees en jadx lo compruebas en ejecución con App Inspector.
+    Son complementarias: lo que lees en jadx lo compruebas en ejecución con Frodo.
 
 ## Límites
 
@@ -80,6 +97,6 @@ App Inspector no reemplaza a todas las demás:
 
 ## Uso previsto
 
-App Inspector es una herramienta de análisis dinámico y depuración, para investigación técnica y desarrollo de integraciones. Úsala en dispositivos propios con apps instaladas legítimamente.
+Frodo es una herramienta de análisis dinámico y depuración, para investigación técnica y desarrollo de integraciones. Úsala en dispositivos propios con apps instaladas legítimamente.
 
 Siguiente paso: [instalar la app](instalar-app.md), [instalar el MCP](instalar-mcp.md) y la [referencia del MCP](mcp/index.md).

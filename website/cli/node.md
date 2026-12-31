@@ -684,7 +684,7 @@ node tools/inspector-cli/bin/inspector.js class-dump com.example.app com.foo.Bar
 Sale `{path, total, sha256}`. Con `listing`, los operandos (`const-string`, `invoke`, `field`) salen como índice crudo (sin constant pool).
 
 ### Notas y límites
-- `format: dex` en un físico de producción responde error de capacidad (JVMTI `kArtTiVersion` no concede `RetransformClasses`): usá `listing`.
+- `format: dex` en un físico de producción responde error de capacidad (JVMTI `kArtTiVersion` no concede `RetransformClasses`): usa `listing`.
 - La clase tiene que estar cargada; si no, error.
 - No pisa archivos existentes.
 
@@ -718,7 +718,7 @@ Sale `{outDir, tool, ok, files}`.
 
 ### Notas y límites
 - Si no encuentra la herramienta en env/PATH/caché ni puede auto-extraerla del APK: error con instrucciones para instalar baksmali/jadx.
-- baksmali viene **bundleado** en el APK del inspector (construido de source) y se auto-extrae a `~/.inspector/tools/` la primera vez: por eso anda offline sin instalar nada. Reconstruir/actualizar: cloná `github.com/google/smali`, `./gradlew :baksmali:fatJar`, copiá el fat-jar a `app/src/main/assets/` y recompilá. jadx no viene bundleado.
+- baksmali viene **bundleado** en el APK del inspector (construido de source) y se auto-extrae a `~/.inspector/tools/` la primera vez: por eso anda offline sin instalar nada. Reconstruir/actualizar: clona `github.com/google/smali`, `./gradlew :baksmali:fatJar`, copia el fat-jar a `app/src/main/assets/` y recompila. jadx no viene bundleado.
 - Timeout de 120 s.
 
 ---

@@ -8,7 +8,7 @@ Lista alfabética de los términos que aparecen en el sitio, con una definición
 ## A
 
 **Agente JVMTI**
-:   Biblioteca nativa (C/C++) que se carga dentro de la app objetivo y la observa usando JVMTI, la interfaz de herramientas de ART. Es lo que permite ver métodos, heap y red sin modificar ni re-firmar el APK. Se carga al arrancar la app o se adjunta a un proceso ya vivo (*late-attach*). Ver [Qué es App Inspector](../que-es.md).
+:   Biblioteca nativa (C/C++) que se carga dentro de la app objetivo y la observa usando JVMTI, la interfaz de herramientas de ART. Es lo que permite ver métodos, heap y red sin modificar ni re-firmar el APK. Se carga al arrancar la app o se adjunta a un proceso ya vivo (*late-attach*). Ver [Qué es Frodo](../que-es.md).
 
 **Anti-tamper**
 :   Código de una app que, al arrancar o periódicamente, busca señales de que alguien la inspecciona (módulos cargados, `/proc/self/maps`, `TracerPid`, modificaciones del código) y reacciona: se cuelga en el splash o aborta. Es la razón de ser del *late-attach* y de los breakpoints de hardware sin agente. Ver [Entrar a una app con anti-tamper](../recetas/anti-tamper-late.md).
@@ -115,4 +115,4 @@ Lista alfabética de los términos que aparecen en el sitio, con una definición
 - [Referencia del MCP](../mcp/index.md)
 - [Referencia del CLI](../cli/index.md)
 - [Recetas](../recetas/index.md)
-- [Qué es App Inspector](../que-es.md)
+- [Qué es Frodo](../que-es.md)

@@ -7,7 +7,7 @@
 <p align="center"><b>No es Frida. Es Frodo.</b><br><i>Pequeño, discreto y capaz de llegar al corazón de Mordor sin romper la puerta.</i></p>
 
 <p align="center">
-  Mirá por dentro una app Android mientras corre —métodos y datos, red, pantalla, heap y memoria nativa— sin modificar ni re-firmar el APK. Y dejá que una IA la inspeccione por MCP.
+  Mira por dentro una app Android mientras corre —métodos y datos, red, pantalla, heap y memoria nativa— sin modificar ni re-firmar el APK. Y deja que una IA la inspeccione por MCP.
 </p>
 
 <p align="center">
@@ -19,13 +19,13 @@
 
 <p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
 
-**Frodo es una herramienta de análisis dinámico de apps Android.** Observa qué hace una app mientras corre (métodos, datos, red, pantalla, heap y memoria nativa) sin modificar ni re-firmar el APK, y no necesitás decompilarla ni conocer su código fuente. Con permiso explícito, también interviene: cambia valores, pone puntos de parada y aplica reglas de red.
+**Frodo es una herramienta de análisis dinámico de apps Android.** Observa qué hace una app mientras corre (métodos, datos, red, pantalla, heap y memoria nativa) sin modificar ni re-firmar el APK, y no necesitas decompilarla ni conocer su código fuente. Con permiso explícito, también interviene: cambia valores, pone puntos de parada y aplica reglas de red.
 
 Está pensada para desarrolladores que depuran su propia app en producción y para investigadores que documentan protocolos de red. Requiere un dispositivo o emulador **con root**.
 
 **¿Por qué Frodo?** Porque a Mordor no se entra derribando la puerta. Una app en producción es una tierra cerrada: está compilada, muchas veces ofuscada, y cifra lo que habla. Hacía falta alguien pequeño que entrara sin romper nada, mirara desde dentro y volviera para contarlo. Eso es lo que hace el agente de este proyecto.
 
-> **El Anillo pesa.** Root da mucho poder: usalo solo en apps propias o que tengas permiso para analizar.
+> **El Anillo pesa.** Root da mucho poder: úsalo solo en apps propias o que tengas permiso para analizar.
 
 > **Sobre el nombre:** el proyecto se llamaba App Inspector. La app del teléfono, el servidor MCP (`app-inspector`), los comandos y las rutas conservan ese nombre, así que todo se instala y se usa igual que antes.
 
@@ -41,7 +41,7 @@ flowchart LR
   subgraph tel["Teléfono con root"]
     svc["App del teléfono<br/>servicio y sesiones SQLite"]
     dmn["inspectord<br/>daemon root"]
-    subgraph obj["App que inspeccionás"]
+    subgraph obj["App que inspeccionas"]
       ag["Frodo<br/>agente JVMTI (C++)"]
     end
   end
@@ -60,7 +60,7 @@ flowchart LR
   style obj fill:none,stroke:#F5B14C,stroke-dasharray:5 4
 ```
 
-El agente vive dentro de la app que inspeccionás y no toca el APK. El teléfono graba cada sesión; desde la PC, vos o una IA consultan e intervienen por adb.
+El agente vive dentro de la app que inspeccionas y no toca el APK. El teléfono graba cada sesión; desde la PC, tú o una IA consultan e intervienen por adb.
 
 ### La Comunidad
 
@@ -72,10 +72,10 @@ Las mismas piezas, contadas como un viaje:
 | Daemon root `inspectord` | **Sam** | Lleva a Frodo hasta allí: lanza la app y carga el agente. |
 | Claude u otro agente IA, por MCP | **Gandalf** | Hace las preguntas y elige el próximo paso, con 60 herramientas. |
 | Root | **El Anillo** | Da el poder para hacer el viaje. Sin él, no se puede. |
-| La app que inspeccionás | **Mordor** | El territorio cerrado que querés entender. |
+| La app que inspeccionas | **Mordor** | El territorio cerrado que quieres entender. |
 | `fixture/`, la app de prueba | **La Comarca** | El lugar seguro donde se prueba todo antes de salir. |
 
-## Qué podés hacer
+## Qué puedes hacer
 
 | Capacidad | Qué te da |
 |---|---|
@@ -83,7 +83,7 @@ Las mismas piezas, contadas como un viaje:
 | **Intervenir** | Con permiso por app: llamar métodos y construir objetos, breakpoints que fuerzan un retorno, reglas que falsean respuestas de red, tocar y escribir en la UI. `inspector_undo_all` deshace todo.<br>*«¡No puedes pasar!»: Gandalf en el puente, en versión breakpoint.* |
 | **Rescatar código** | Volcar los dex que un packer descifra en memoria, aunque libere el buffer (`inspector_dex_dump`); volcar una clase viva por nombre (`inspector_class_dump`, con un listado legible que funciona en teléfono físico) y decompilar cualquier dex a smali resuelto (`inspector_decompile`, con baksmali dentro del APK: no hay que instalar nada).<br>*Reforjar Narsil: juntar los fragmentos hasta volver a tener la espada.* |
 | **Nativo** | Leer y buscar en la memoria de cualquier `.so`, hooks nativos por patrón o dirección, breakpoints de hardware sin `ptrace` y TLS nativo (BoringSSL/Cronet) con `nativeTls` y `memcap`.<br>*Las minas de Moria: lo más profundo, donde pocos bajan.* |
-| **Sesiones** | Todo queda grabado en SQLite: buscá de dónde salió un valor (`inspector_find_value`), exportá a Postman o miralo en el panel web.<br>*El Libro Rojo: la crónica del viaje, para releerla cuando haga falta.* |
+| **Sesiones** | Todo queda grabado en SQLite: busca de dónde salió un valor (`inspector_find_value`), exporta a Postman o míralo en el panel web.<br>*El Libro Rojo: la crónica del viaje, para releerla cuando haga falta.* |
 | **Con IA** | 60 herramientas MCP con ayuda integrada (`inspector_help`), recetas paso a paso y toda la documentación en un archivo ([`llms-full.txt`](https://lordmacu.github.io/frodo-the-app-inspector/llms-full.txt)).<br>*El consejo de Gandalf: alguien sabio que sugiere el próximo paso.* |
 | **Seguro por defecto** | Las puertas por app vienen apagadas, cada intervención queda registrada, existe el modo `--read-only` y el APK nunca se toca.<br>*Las Puertas de Durin: cerradas hasta que alguien con permiso las abre.* |
 

@@ -1,6 +1,6 @@
 # Recetas
 
-Las recetas son how-tos en forma de entrada de blog: cada una resuelve un problema concreto paso a paso, con la pregunta que le harías a Claude, la herramienta del inspector que se llama por debajo y qué mirar en la respuesta. Sirven para aprender a usar App Inspector y las técnicas de análisis dinámico que hay detrás.
+Las recetas son how-tos en forma de entrada de blog: cada una resuelve un problema concreto paso a paso, con la pregunta que le harías a Claude, la herramienta del inspector que se llama por debajo y qué mirar en la respuesta. Sirven para aprender a usar Frodo y las técnicas de análisis dinámico que hay detrás.
 
 Todas usan la **app de prueba del repo** (`com.lordmacu.fixture`), para que cualquiera pueda reproducirlas tal cual. Y cada una termina con **«La técnica (en general)»**: el concepto reutilizable, para que lo apliques a tu propia app, aunque sea release y esté ofuscada.
 
@@ -31,4 +31,4 @@ Todas usan la **app de prueba del repo** (`com.lordmacu.fixture`), para que cual
 
 ## Uso previsto
 
-App Inspector es una herramienta de **análisis dinámico y depuración**. Estas recetas ilustran el flujo de inspección de comportamiento en tiempo de ejecución, con fines de investigación técnica y desarrollo de integraciones. Úsalas en dispositivos propios con apps instaladas legítimamente.
+Frodo es una herramienta de **análisis dinámico y depuración**. Estas recetas ilustran el flujo de inspección de comportamiento en tiempo de ejecución, con fines de investigación técnica y desarrollo de integraciones. Úsalas en dispositivos propios con apps instaladas legítimamente.

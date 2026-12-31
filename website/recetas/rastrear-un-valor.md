@@ -2,7 +2,7 @@
 
 <small>Nivel: Intermedio · ⏱ ~15 min · Herramientas: `inspector_launch`, `inspector_find_value`, `inspector_trace`, `inspector_stop`</small>
 
-Hoy vamos a resolver una pregunta que aparece en casi cualquier análisis: «veo este token en pantalla (o en una request), ¿quién lo fabricó?». En una app release y ofuscada leer el código para averiguarlo es lento y a menudo imposible. Con App Inspector hacemos lo contrario: buscamos el valor mientras la app corre y el inspector nos dice qué método lo devolvió, por qué capas pasó y en qué respuesta de red llegó.
+Hoy vamos a resolver una pregunta que aparece en casi cualquier análisis: «veo este token en pantalla (o en una request), ¿quién lo fabricó?». En una app release y ofuscada leer el código para averiguarlo es lento y a menudo imposible. Con Frodo hacemos lo contrario: buscamos el valor mientras la app corre y el inspector nos dice qué método lo devolvió, por qué capas pasó y en qué respuesta de red llegó.
 
 Usaremos el escenario `analysis` de la app de prueba, que mueve dos valores conocidos: uno que nace en un método (`fx-origen-7731`) y otro que llega por HTTPS (`fx-red-5521`).
 

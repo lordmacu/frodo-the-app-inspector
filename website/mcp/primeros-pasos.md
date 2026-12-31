@@ -464,7 +464,7 @@ Para qué sirve: tener de un vistazo qué pasó en una sesión: hilos, red y exc
 
 ## `inspector_panel` — Panel web
 
-Para qué sirve: abrir (o consultar) el panel web de App Inspector, una página en el navegador para mirar y operar a mano lo mismo que hace el MCP (traza, eventos, red, excepciones, heap, objeto, estado…).
+Para qué sirve: abrir (o consultar) el panel web de Frodo, una página en el navegador para mirar y operar a mano lo mismo que hace el MCP (traza, eventos, red, excepciones, heap, objeto, estado…).
 
 | | |
 |---|---|
