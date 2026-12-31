@@ -47,7 +47,7 @@ To install it: [install the app](instalar-app.md) and [install the MCP](instalar
 ## Advantages
 
 - **No APK changes.** It uses JVMTI, ART's tooling interface. The agent is loaded when the app starts or attached to an already running process (*late-attach*).
-- **Built for AI.** 58 MCP tools with built-in help (`inspector_help`): Claude inspects without you writing scripts.
+- **Built for AI.** 60 MCP tools with built-in help (`inspector_help`): Claude inspects without you writing scripts.
 - **Recorded, searchable sessions.** Everything is stored in SQLite. `inspector_find_value` traces where a value came from (trace, network, heap, captures); `inspector_state` gives the live state with history; `inspector_export_postman` exports what was captured to Postman.
 - **Network from inside the app.** `inspector_network` sees the requests of the app's Java stack because it watches them with hooks, no proxy. For native TLS (BoringSSL, Cronet) there are `nativeTls`, `memcap` and native hooks, with `reconstruct` for TLS, UDP and HMAC.
 - **Memory.** Java heap (instances and objects), native memory (read, search, dump, locate crypto by its constants) and dumping of the dex files in memory.

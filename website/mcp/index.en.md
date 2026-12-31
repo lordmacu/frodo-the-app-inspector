@@ -1,6 +1,6 @@
 # MCP reference
 
-The `app-inspector` MCP server (`tools/inspector-cli/bin/mcp.js`) exposes **58 `inspector_*` tools** to Claude. Claude calls them like any other tool: you describe what you want to find out and it picks the tool, fills in the parameters and reads the response. The server talks to the device through `adb`. To install it, see [Install the MCP](../instalar-mcp.md).
+The `app-inspector` MCP server (`tools/inspector-cli/bin/mcp.js`) exposes **60 `inspector_*` tools** to Claude. Claude calls them like any other tool: you describe what you want to find out and it picks the tool, fills in the parameters and reads the response. The server talks to the device through `adb`. To install it, see [Install the MCP](../instalar-mcp.md).
 
 The pages in this reference group the tools by topic. Each tool has its own section with permission, parameters, examples and limits. Further down is the [table of all tools](#all-tools).
 
@@ -28,7 +28,7 @@ Each app has three gates, **off by default**:
 
 ### `--read-only` mode
 
-If you start the server with `--read-only` (or `APP_INSPECTOR_READ_ONLY=1`), **11 action tools** are removed and 47 remain. They are the ones marked with † in the table (those with `removedInReadOnly: true` in their entry): `inspector_call`, `inspector_webview`, `inspector_breakpoint`, `inspector_rule`, `inspector_native_hook`, `inspector_tap`, `inspector_swipe`, `inspector_input`, `inspector_pin`, `inspector_permission` and `inspector_undo_all`. Other tools remain available but reject some of their actions; each section says so under "In `--read-only`".
+If you start the server with `--read-only` (or `APP_INSPECTOR_READ_ONLY=1`), **11 action tools** are removed and 49 remain. They are the ones marked with † in the table (those with `removedInReadOnly: true` in their entry): `inspector_call`, `inspector_webview`, `inspector_breakpoint`, `inspector_rule`, `inspector_native_hook`, `inspector_tap`, `inspector_swipe`, `inspector_input`, `inspector_pin`, `inspector_permission` and `inspector_undo_all`. Other tools remain available but reject some of their actions; each section says so under "In `--read-only`".
 
 ### Truncated responses and pagination
 
@@ -100,6 +100,9 @@ When a tool fails, it responds with `isError: true` and a message. Typical cases
 | `inspector_classes` | List classes by interface or shape | None | [heap-java](heap-java.md) |
 | `inspector_pin` † | Pin or release a handle | None | [heap-java](heap-java.md) |
 | `inspector_dex_dump` | Dump in-memory dex to the PC | None | [heap-java](heap-java.md) |
+| `inspector_class_dump` | Dump ONE live class to the PC | None | [heap-java](heap-java.md) |
+| `inspector_decompile` | Decompile an already-downloaded .dex | None | [heap-java](heap-java.md) |
+| `inspector_heap_stats` | Heap statistics (histogram, statics, allocations) | None | [heap-java](heap-java.md) |
 | `inspector_capture` | Object captures of a method | None | [capturas](capturas.md) |
 | `inspector_prefs` | The app's SharedPreferences | None | [almacenamiento](almacenamiento.md) |
 | `inspector_file` | Read a file from the app's data dir | None | [almacenamiento](almacenamiento.md) |

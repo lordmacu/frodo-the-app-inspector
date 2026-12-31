@@ -25,8 +25,8 @@ You drive it from **Claude** through an **MCP** server (`app-inspector`), or fro
 
 1. [**Install the app (APK)**](instalar-app.md) on the device and get the daemon and accessibility ready.
 2. [**Install the MCP**](instalar-mcp.md) in Claude Code or Claude Desktop.
-3. [**Explore the MCP reference**](mcp/index.md): common concepts and the 53 tools with their parameters and examples.
+3. [**Explore the MCP reference**](mcp/index.md): common concepts and the 60 tools with their parameters and examples.
 4. [**Explore the CLI reference**](cli/index.md): the `ctl` and Node CLI commands, with their options and examples.
 
 !!! note "Scope of this guide"
-    The [complete MCP reference](mcp/index.md) is available: the 53 tools, with permissions, parameters and examples, and the [CLI reference](cli/index.md) covers `ctl` and `inspector`. The advanced guides (native TLS capture, native hooks, memory, intervening…) are still in the [repository](https://github.com/lordmacu/frodo-the-app-inspector/tree/main/docs) (in Spanish).
+    The [complete MCP reference](mcp/index.md) is available: the 60 tools, with permissions, parameters and examples, and the [CLI reference](cli/index.md) covers `ctl` and `inspector`. The advanced guides (native TLS capture, native hooks, memory, intervening…) are still in the [repository](https://github.com/lordmacu/frodo-the-app-inspector/tree/main/docs) (in Spanish).

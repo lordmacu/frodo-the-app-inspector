@@ -37,11 +37,11 @@ Se maneja desde **Claude** a través de un servidor **MCP** (`app-inspector`), o
 
 1. [**Instalar la app (APK)**](instalar-app.md) en el dispositivo y dejar el daemon y la accesibilidad listos.
 2. [**Instalar el MCP**](instalar-mcp.md) en Claude Code o Claude Desktop.
-3. [**Explorar la referencia del MCP**](mcp/index.md): conceptos comunes y las 53 herramientas con sus parámetros y ejemplos.
+3. [**Explorar la referencia del MCP**](mcp/index.md): conceptos comunes y las 60 herramientas con sus parámetros y ejemplos.
 4. [**Explorar la referencia del CLI**](cli/index.md): los comandos de `ctl` y del CLI de Node, con sus opciones y ejemplos.
 
 !!! note "Alcance de esta guía"
-    Ya está la [referencia completa del MCP](mcp/index.md): las 53 herramientas, con permisos, parámetros y ejemplos, y la [referencia del CLI](cli/index.md) cubre `ctl` y `inspector`. Las guías avanzadas (captura de TLS nativo, hooks nativos, memoria, intervenir…) siguen en el [repositorio](https://github.com/lordmacu/frodo-the-app-inspector/tree/main/docs).
+    Ya está la [referencia completa del MCP](mcp/index.md): las 60 herramientas, con permisos, parámetros y ejemplos, y la [referencia del CLI](cli/index.md) cubre `ctl` y `inspector`. Las guías avanzadas (captura de TLS nativo, hooks nativos, memoria, intervenir…) siguen en el [repositorio](https://github.com/lordmacu/frodo-the-app-inspector/tree/main/docs).
 
 
 
@@ -255,7 +255,7 @@ Para instalarlo: [instalar la app](instalar-app.md) y [instalar el MCP](instalar
 ## Ventajas
 
 - **Sin tocar el APK.** Usa JVMTI, la interfaz de herramientas de ART. El agente se carga al arrancar la app o se adjunta a un proceso ya vivo (*late-attach*).
-- **Pensado para IA.** 58 herramientas MCP con ayuda integrada (`inspector_help`): Claude inspecciona sin que escribas scripts.
+- **Pensado para IA.** 60 herramientas MCP con ayuda integrada (`inspector_help`): Claude inspecciona sin que escribas scripts.
 - **Sesiones grabadas y buscables.** Todo se guarda en SQLite. `inspector_find_value` rastrea de dónde salió un valor (traza, red, heap, capturas); `inspector_state` da el estado en vivo con historial; `inspector_export_postman` exporta lo capturado a Postman.
 - **Red desde dentro de la app.** `inspector_network` ve las peticiones de la pila Java de la app porque las observa con ganchos, sin proxy. Para TLS nativo (BoringSSL, Cronet) están `nativeTls`, `memcap` y los ganchos nativos, con `reconstruct` para TLS, UDP y HMAC.
 - **Memoria.** Heap Java (instancias y objetos), memoria nativa (leer, buscar, volcar, localizar cripto por sus constantes) y volcado de los dex en memoria.
@@ -7270,7 +7270,7 @@ Devuelve `{resumed:true}`.
 
 # Referencia del MCP
 
-El servidor MCP `app-inspector` (`tools/inspector-cli/bin/mcp.js`) expone a Claude **58 herramientas** `inspector_*`. Claude las llama como cualquier otra herramienta: tú describes lo que quieres averiguar y él elige la herramienta, rellena los parámetros y lee la respuesta. El servidor habla con el dispositivo por `adb`. Para instalarlo, mira [Instalar el MCP](../instalar-mcp.md).
+El servidor MCP `app-inspector` (`tools/inspector-cli/bin/mcp.js`) expone a Claude **60 herramientas** `inspector_*`. Claude las llama como cualquier otra herramienta: tú describes lo que quieres averiguar y él elige la herramienta, rellena los parámetros y lee la respuesta. El servidor habla con el dispositivo por `adb`. Para instalarlo, mira [Instalar el MCP](../instalar-mcp.md).
 
 Las páginas de esta referencia agrupan las herramientas por tema. Cada herramienta tiene su sección con permiso, parámetros, ejemplos y límites. Más abajo está la [tabla de todas las herramientas](#todas-las-herramientas).
 
@@ -7298,7 +7298,7 @@ Cada app tiene tres puertas, **apagadas por defecto**:
 
 ### Modo `--read-only`
 
-Si arrancas el servidor con `--read-only` (o `APP_INSPECTOR_READ_ONLY=1`), se quitan **11 herramientas de acción** y quedan 47. Son las marcadas con † en la tabla (las que tienen `removedInReadOnly: true` en su ficha): `inspector_call`, `inspector_webview`, `inspector_breakpoint`, `inspector_rule`, `inspector_native_hook`, `inspector_tap`, `inspector_swipe`, `inspector_input`, `inspector_pin`, `inspector_permission` e `inspector_undo_all`. Otras herramientas siguen disponibles pero rechazan algunas de sus acciones; cada sección lo indica en «En `--read-only`».
+Si arrancas el servidor con `--read-only` (o `APP_INSPECTOR_READ_ONLY=1`), se quitan **11 herramientas de acción** y quedan 49. Son las marcadas con † en la tabla (las que tienen `removedInReadOnly: true` en su ficha): `inspector_call`, `inspector_webview`, `inspector_breakpoint`, `inspector_rule`, `inspector_native_hook`, `inspector_tap`, `inspector_swipe`, `inspector_input`, `inspector_pin`, `inspector_permission` e `inspector_undo_all`. Otras herramientas siguen disponibles pero rechazan algunas de sus acciones; cada sección lo indica en «En `--read-only`».
 
 ### Respuestas recortadas y paginación
 
@@ -7370,6 +7370,9 @@ Cuando una herramienta falla, responde con `isError: true` y un mensaje. Casos t
 | `inspector_classes` | Listar clases por interfaz o forma | Ninguno | [heap-java](heap-java.md) |
 | `inspector_pin` † | Fijar o soltar un handle | Ninguno | [heap-java](heap-java.md) |
 | `inspector_dex_dump` | Volcar dex en memoria al PC | Ninguno | [heap-java](heap-java.md) |
+| `inspector_class_dump` | Volcar UNA clase viva al PC | Ninguno | [heap-java](heap-java.md) |
+| `inspector_decompile` | Decompilar un .dex ya bajado | Ninguno | [heap-java](heap-java.md) |
+| `inspector_heap_stats` | Estadísticas del heap (histograma, estáticos, asignaciones) | Ninguno | [heap-java](heap-java.md) |
 | `inspector_capture` | Capturas de objetos de un método | Ninguno | [capturas](capturas.md) |
 | `inspector_prefs` | SharedPreferences de la app | Ninguno | [almacenamiento](almacenamiento.md) |
 | `inspector_file` | Leer un archivo del data dir de la app | Ninguno | [almacenamiento](almacenamiento.md) |
@@ -15288,7 +15291,7 @@ Todo lo que cambias queda registrado, incluidos los cambios de permisos y los he
 
 ## Modo solo lectura
 
-Si arrancas el servidor MCP con `--read-only` (o con la variable `APP_INSPECTOR_READ_ONLY=1`), se quitan **11 herramientas de acción** y quedan **47 de 58**:
+Si arrancas el servidor MCP con `--read-only` (o con la variable `APP_INSPECTOR_READ_ONLY=1`), se quitan **11 herramientas de acción** y quedan **49 de 60**:
 
 | Se quitan |
 |---|

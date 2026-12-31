@@ -87,7 +87,7 @@ Todo lo que cambias queda registrado, incluidos los cambios de permisos y los he
 
 ## Modo solo lectura
 
-Si arrancas el servidor MCP con `--read-only` (o con la variable `APP_INSPECTOR_READ_ONLY=1`), se quitan **11 herramientas de acción** y quedan **47 de 58**:
+Si arrancas el servidor MCP con `--read-only` (o con la variable `APP_INSPECTOR_READ_ONLY=1`), se quitan **11 herramientas de acción** y quedan **49 de 60**:
 
 | Se quitan |
 |---|

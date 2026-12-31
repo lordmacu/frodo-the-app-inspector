@@ -87,7 +87,7 @@ Everything you change is recorded, including permission changes and those made f
 
 ## Read-only mode
 
-If you start the MCP server with `--read-only` (or with the variable `APP_INSPECTOR_READ_ONLY=1`), **11 action tools** are removed and **47 of 58** remain:
+If you start the MCP server with `--read-only` (or with the variable `APP_INSPECTOR_READ_ONLY=1`), **11 action tools** are removed and **49 of 60** remain:
 
 | Removed |
 |---|

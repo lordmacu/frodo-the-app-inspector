@@ -1,6 +1,6 @@
 # Referencia del MCP
 
-El servidor MCP `app-inspector` (`tools/inspector-cli/bin/mcp.js`) expone a Claude **58 herramientas** `inspector_*`. Claude las llama como cualquier otra herramienta: tú describes lo que quieres averiguar y él elige la herramienta, rellena los parámetros y lee la respuesta. El servidor habla con el dispositivo por `adb`. Para instalarlo, mira [Instalar el MCP](../instalar-mcp.md).
+El servidor MCP `app-inspector` (`tools/inspector-cli/bin/mcp.js`) expone a Claude **60 herramientas** `inspector_*`. Claude las llama como cualquier otra herramienta: tú describes lo que quieres averiguar y él elige la herramienta, rellena los parámetros y lee la respuesta. El servidor habla con el dispositivo por `adb`. Para instalarlo, mira [Instalar el MCP](../instalar-mcp.md).
 
 Las páginas de esta referencia agrupan las herramientas por tema. Cada herramienta tiene su sección con permiso, parámetros, ejemplos y límites. Más abajo está la [tabla de todas las herramientas](#todas-las-herramientas).
 
@@ -28,7 +28,7 @@ Cada app tiene tres puertas, **apagadas por defecto**:
 
 ### Modo `--read-only`
 
-Si arrancas el servidor con `--read-only` (o `APP_INSPECTOR_READ_ONLY=1`), se quitan **11 herramientas de acción** y quedan 47. Son las marcadas con † en la tabla (las que tienen `removedInReadOnly: true` en su ficha): `inspector_call`, `inspector_webview`, `inspector_breakpoint`, `inspector_rule`, `inspector_native_hook`, `inspector_tap`, `inspector_swipe`, `inspector_input`, `inspector_pin`, `inspector_permission` e `inspector_undo_all`. Otras herramientas siguen disponibles pero rechazan algunas de sus acciones; cada sección lo indica en «En `--read-only`».
+Si arrancas el servidor con `--read-only` (o `APP_INSPECTOR_READ_ONLY=1`), se quitan **11 herramientas de acción** y quedan 49. Son las marcadas con † en la tabla (las que tienen `removedInReadOnly: true` en su ficha): `inspector_call`, `inspector_webview`, `inspector_breakpoint`, `inspector_rule`, `inspector_native_hook`, `inspector_tap`, `inspector_swipe`, `inspector_input`, `inspector_pin`, `inspector_permission` e `inspector_undo_all`. Otras herramientas siguen disponibles pero rechazan algunas de sus acciones; cada sección lo indica en «En `--read-only`».
 
 ### Respuestas recortadas y paginación
 
@@ -100,6 +100,9 @@ Cuando una herramienta falla, responde con `isError: true` y un mensaje. Casos t
 | `inspector_classes` | Listar clases por interfaz o forma | Ninguno | [heap-java](heap-java.md) |
 | `inspector_pin` † | Fijar o soltar un handle | Ninguno | [heap-java](heap-java.md) |
 | `inspector_dex_dump` | Volcar dex en memoria al PC | Ninguno | [heap-java](heap-java.md) |
+| `inspector_class_dump` | Volcar UNA clase viva al PC | Ninguno | [heap-java](heap-java.md) |
+| `inspector_decompile` | Decompilar un .dex ya bajado | Ninguno | [heap-java](heap-java.md) |
+| `inspector_heap_stats` | Estadísticas del heap (histograma, estáticos, asignaciones) | Ninguno | [heap-java](heap-java.md) |
 | `inspector_capture` | Capturas de objetos de un método | Ninguno | [capturas](capturas.md) |
 | `inspector_prefs` | SharedPreferences de la app | Ninguno | [almacenamiento](almacenamiento.md) |
 | `inspector_file` | Leer un archivo del data dir de la app | Ninguno | [almacenamiento](almacenamiento.md) |
